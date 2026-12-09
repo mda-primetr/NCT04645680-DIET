@@ -11,8 +11,8 @@ arm_pal <- c("Control" = '#a3c14a',
              "High fiber" = '#2c5e2e')
 # Paths ----
 data_file_serum <- "data/serum_metabolomics_data.xlsx"
-fig_dir_serum   <- "output/figures/metabolomics/ratios/serum"
-tab_dir_serum   <- "output/tables/metabolomics/ratios/serum"
+fig_dir_serum   <- "output/figures/ratios/serum"
+tab_dir_serum   <- "output/tables/ratios/serum"
 dir.create(fig_dir_serum, recursive = TRUE, showWarnings = FALSE)
 dir.create(tab_dir_serum, recursive = TRUE, showWarnings = FALSE)
 
