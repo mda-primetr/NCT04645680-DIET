@@ -132,7 +132,7 @@ top_taxa_plot_horizontal
 
 
 # Uncomment to save
-# pdf("output/figures/taxa/composition/top_taxa_plot_horizontal.pdf", width = 30, height = 11)
+# pdf("output/figures/top_taxa_plot_horizontal.pdf", width = 30, height = 11)
 # print(top_taxa_plot_horizontal)
 # dev.off()
 

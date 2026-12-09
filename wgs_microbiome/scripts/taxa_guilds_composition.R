@@ -67,8 +67,8 @@ tax_guilds_comp_plots <- map(.x = guilds,
 
 tax_guilds_comp_plots
 
-# Uncomment to save plots
-# 
+#Uncomment to save plots
+
 # walk(.x = guilds,
 #      ~ {
 # 
