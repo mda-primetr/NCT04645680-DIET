@@ -52,12 +52,18 @@ pcoa_df <- data.frame(sample = row.names(pcoa_sub$vectors),
 
 # PERMANOVA (no week) ----
 
+# adonis2 matches metadata to the distance matrix by row position, not by name,
+# so align the metadata to the order of dist_sub (pcoa_df is re-sorted for plotting)
+adonis_meta <- pcoa_df[match(labels(dist_sub), pcoa_df$sample), ]
+stopifnot(all(labels(dist_sub) == adonis_meta$sample))
+
 ## Within-patient permutation (valid for timepoint_sub and arm:timepoint_sub) ----
+set.seed(123)
 adonis_out <- vegan::adonis2(
   dist_sub ~ arm * timepoint_sub,
-  data = pcoa_df,
+  data = adonis_meta,
   by = "terms",
-  permutations = permute::how(blocks = pcoa_df$patient, nperm = 999)
+  permutations = permute::how(blocks = adonis_meta$patient, nperm = 999)
 )
 
 adonis_df <- adonis_out %>%
@@ -68,7 +74,7 @@ adonis_df <- adonis_out %>%
 # arm is constant within patient, so within-patient permutation can't test it;
 # shuffle arm labels across whole patients instead, keeping each patient's
 # samples together
-patient_arm <- pcoa_df %>%
+patient_arm <- adonis_meta %>%
   distinct(patient, arm)
 
 arm_F <- function(meta) {
@@ -79,7 +85,7 @@ arm_F <- function(meta) {
   res$F[rownames(res) == "arm"]
 }
 
-obs_F <- arm_F(pcoa_df)
+obs_F <- arm_F(adonis_meta)
 
 set.seed(123)
 n_perm <- 999
@@ -87,7 +93,7 @@ n_perm <- 999
 perm_F <- replicate(n_perm, {
   shuffled <- patient_arm %>%
     mutate(arm = sample(arm))
-  meta_perm <- pcoa_df %>%
+  meta_perm <- adonis_meta %>%
     mutate(arm = shuffled$arm[match(patient, shuffled$patient)])
   arm_F(meta_perm)
 })
@@ -292,6 +298,8 @@ pcoa_df_scrn <- data.frame(sample = row.names(pcoa_scrn$vectors),
   right_join(metadata_scrn, by = "sample")
 
 # PERMANOVA, no patient strata (one sample per patient at SCRN)
+# metadata must be in the same order as dist_scrn
+stopifnot(all(labels(dist_scrn) == pcoa_df_scrn$sample))
 set.seed(123)
 adonis_out_scrn <- vegan::adonis2(
   dist_scrn ~ arm,
@@ -330,8 +338,3 @@ ggsave("output/figures/taxa/beta_diversity/beta_arm_scrn.pdf",
        pcoa_scrn_plot_anova,
        height = 6.3,
        width = 6.3)
-
-
-
-
-
