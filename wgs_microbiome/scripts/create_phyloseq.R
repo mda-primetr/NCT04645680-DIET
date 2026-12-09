@@ -6,7 +6,7 @@ library(ape)
 library(readxl)
 # Import metadata
 
-m1 <- read.csv("data/metadata.csv") %>%
+metadata <- read.csv("data/metadata.csv") %>%
   mutate(arm = factor(arm,
                       levels = c("Control", "High fiber")
   ),

@@ -346,4 +346,3 @@ scrn_eoi_volc_plots
 #   ggsave(file.path(fig_output_dir, paste0(config_name, "_volcano.pdf")),
 #          scrn_eoi_volc_plots[[config_name]], width = 8, height = 6, dpi = 300)
 # }
-
