@@ -6,7 +6,7 @@ library(emmeans)
 library(tidyr)
 library(ggplot2)
 library(ggpubr)
-
+library(tibble)
 # Load rarefied phyloseq object ----
 physeq <- readRDS("data/phyloseq_rarefied.rds")
 
