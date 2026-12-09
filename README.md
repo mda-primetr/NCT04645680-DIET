@@ -53,10 +53,10 @@ Safety and outcome analyses from one clinical metadata sheet, `Clinical_MetaData
 | `Survival Analysis/` | Event-free survival in the neoadjuvant cohort, Cox models |
 
 ### `fmt/`
-P-value check for Figure 5 (`pval_check_Oct2025.R`) and the input spreadsheet. Open `FMT.Rproj`.
+Analyses of FMT trial data. Open `FMT.Rproj`.
 
 ### `gi_symptoms_gsrs/`
-Overall GSRS score analysis: arm by time summaries with bootstrap confidence intervals and mixed models for all timepoints and the ramp-up period (`Final_GSRS_overall_analysis.R`). Feeds Supplementary Figure S4E. Result tables and model summaries are in `GSRS_outputs/`.
+Overall GSRS score analysis: arm by time summaries with bootstrap confidence intervals and mixed models for all timepoints and the ramp-up period (`Final_GSRS_overall_analysis.R`).
 
 ### `metabolomics/`
 Serum and stool metabolomics, analyzed separately for each matrix.
