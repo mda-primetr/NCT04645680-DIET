@@ -10,7 +10,7 @@ This repository contains scripts, input data and result tables. Figures and plot
 .
 ├── baseline_and_dietary_intake/     Table 1, dietary intake, menus (R and SAS)
 ├── clinical_safety_and_survival/    Adverse events and survival
-├── fmt/                             P-value check for Figure 5 (FMT)
+├── fmt/                             FMT experiment analyses
 ├── gi_symptoms_gsrs/                GI symptom rating scale (GSRS)
 ├── metabolomics/                    Serum and stool metabolomics
 ├── quality_of_life/                 Quality of life trajectories and mixed models
