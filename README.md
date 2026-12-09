@@ -1,4 +1,4 @@
-# NCT04645680-DIET: analysis code for the Nature Medicine manuscript
+# NCT04645680-DIET: analysis code for Nature Medicine manuscript
 
 Analysis code and input data for the randomized trial of a high-fiber dietary intervention in patients with melanoma receiving immunotherapy (ClinicalTrials.gov NCT04645680).
 
