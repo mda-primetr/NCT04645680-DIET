@@ -5,16 +5,6 @@ library(reshape)
 library(nlme)
 library(dplyr)
 
-# Set working directory
-setwd("/Users/cbpeterson/OneDrive - Inside MD Anderson/Microbiome/McQuade/DIET_data_validation/Oct2025/")
-
-# After meeting with Simon on 2/14/2025 (for previous round of analysis), 
-# we decided that since some of the growth patterns
-# were nonlinear, the best approach would be a mixed model fit to all post-treatment observations
-# (where treatment is either Day 8 or 10) with fixed effects for group and
-# time point as a factor (basically a two-way repeated measures ANOVA) and random effects for 
-# mouse - this avoids assuming a linear trend over time, which is not appropriate for some
-# groups that have curves or plateaus
 
 # Read in summary sheet
 summary_data <- as.data.frame(read_excel("FMT_resubmission_for Dr Peterson.xlsx", sheet = 1))
