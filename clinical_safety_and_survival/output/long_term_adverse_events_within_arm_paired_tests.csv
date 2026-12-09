@@ -1,0 +1,3 @@
+"Arm","test_description","n","anygrade_events","g34_events","anygrade_only_discordant","g34_only_discordant","p_value","p_label"
+"Control","Any Grade vs Grade 3-4 within arm",15,14,7,7,0,0.015625,"p = 0.016"
+"Fiber","Any Grade vs Grade 3-4 within arm",28,20,9,11,0,0.0009765625,"p = <0.001"

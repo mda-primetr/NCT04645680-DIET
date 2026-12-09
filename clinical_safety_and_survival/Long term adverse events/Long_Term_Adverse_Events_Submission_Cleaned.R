@@ -59,9 +59,9 @@ library(stringr)
 # 2. File paths and analysis settings
 ################################################################################
 
-input_file <- "/Users/ssaha1/Documents/Diet2.0/Nature_Medicine_submission/Data/Clinical_MetaData_revisedforNMsumission_submitted.xlsx"
+input_file <- "Clinical_MetaData_revisedforNMsumission_submitted.xlsx"
 
-output_dir <- "/Users/ssaha1/Documents/Diet2.0/Nature_Medicine_submission/Figures"
+output_dir <- "/output"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Required current column names.

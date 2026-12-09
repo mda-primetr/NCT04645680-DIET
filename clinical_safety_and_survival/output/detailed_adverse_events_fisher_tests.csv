@@ -1,0 +1,21 @@
+"Measure","Measure_label","control_events","control_total","fiber_events","fiber_total","p_value","p_label","odds_ratio","conf_low","conf_high","note"
+"PPDIOAnygrade","Any Grade
+Overall",12,13,23,27,1,"p = 1.000",2.0530414955105,0.175763116581826,111.148388992712,""
+"PPDIOG34","Grade 3-4
+Overall",2,13,7,27,0.690392017404401,"p = 0.690",0.52748431217868,0.0458716544151359,3.47455406135765,""
+"AnyGradeIRAE_LTFU","Any Grade
+GI/Hepato",12,13,19,27,0.225980043511003,"p = 0.226",4.88762093115885,0.534663169207648,242.246503588122,""
+"Gr34IRAE_LTFU","Grade 3-4
+GI/Hepato",5,13,9,27,1,"p = 1.000",1.24293705769693,0.244608013267977,5.95762915235001,""
+"AnyGrSkin_TRAE","Any Grade
+Dermatology",7,13,5,27,0.0323432985394849,"p = 0.032",4.89078145039413,0.953806527064621,28.294841659795,""
+"Gr34Skin_TRAE","Grade 3-4
+Dermatology",0,13,1,27,1,"p = 1.000",0,0,80.8988764044943,""
+"AnyGrMSK_TRAE","Any Grade
+Musculoskeletal",2,13,8,27,0.450695514749744,"p = 0.451",0.440289386473952,0.0388569743181931,2.80367617075229,""
+"Gr34MSK_TRAE","Grade 3-4
+Musculoskeletal",0,13,1,27,1,"p = 1.000",0,0,80.8988764044943,""
+"AnyGrEndo_TRAE","Any Grade
+Endocrinology",3,13,6,27,1,"p = 1.000",1.04871070386613,0.140634402591751,6.25103824494104,""
+"Gr34Endo_TRAE","Grade 3-4
+Endocrinology",0,13,0,27,1,"p = 1.000",0,0,Inf,""
