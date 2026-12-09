@@ -8,7 +8,7 @@ This repository contains scripts, input data and result tables. Figures and plot
 
 ```
 .
-├── baseline_and_dietary_intake/     Table 1, dietary intake, menus (R and SAS)
+├── baseline_and_dietary_intake/     Dietary intake, menus table (R and SAS)
 ├── clinical_safety_and_survival/    Adverse events and survival
 ├── fmt/                             FMT experiment analyses
 ├── gi_symptoms_gsrs/                GI symptom rating scale (GSRS)
