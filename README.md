@@ -111,7 +111,3 @@ Analyses were run in R, with SAS for the baseline and dietary intake analyses. R
 | Data and plotting | tidyverse, ggplot2, ggrepel, ggh4x |
 
 `sessionInfo.txt` files for the microbiome, metabolomics, GSRS, and quality of life analyses record package versions used for those outputs.
-
-## Reproducing figures
-
-Plots are not stored in this repository. To regenerate a figure, run the relevant script. Some `ggsave()` calls are commented out in the scripts, so uncomment them to write the file.
