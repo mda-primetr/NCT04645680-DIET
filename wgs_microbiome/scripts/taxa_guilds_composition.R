@@ -67,6 +67,10 @@ tax_guilds_comp_plots <- map(.x = guilds,
 
 tax_guilds_comp_plots
 
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/guilds_composition_sessionInfo.txt")
+
+
 #Uncomment to save plots
 # walk(.x = guilds,
 #      ~ {

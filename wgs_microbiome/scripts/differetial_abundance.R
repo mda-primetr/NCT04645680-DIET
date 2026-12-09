@@ -331,7 +331,10 @@ for (config_name in names(maaslin_results_annotated)) {
 
 scrn_eoi_volc_plots
 
+# Save session info
 
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/differential_abundance_sessionInfo.txt")
 
 
 # Uncomment to save plots ----

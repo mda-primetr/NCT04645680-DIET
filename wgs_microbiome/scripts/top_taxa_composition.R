@@ -130,6 +130,9 @@ top_taxa_plot_horizontal <- abun_df_filtered_wrangled_hor %>%
 
 top_taxa_plot_horizontal
 
+# Save session info
+
+writeLines(capture.output(sessionInfo()), "output/session_info/top_taxa_sessionInfo.txt")
 
 # Uncomment to save
 # pdf("output/figures/top_taxa_plot_horizontal.pdf", width = 30, height = 11)
@@ -138,38 +141,3 @@ top_taxa_plot_horizontal
 
 
 
-
-## Taxa of interest plots ----
-
-## Prepare data ----
-taxa_of_interest <- read.csv("data/immunotherapy_bacteria_of_interest.csv") %>%
-  dplyr::select(Bacteria) %>%
-  pull()
-
-tax_of_int_abun <- abun_df %>%
-  filter(!is.na(timepoint_sub)) %>%
-  mutate(timepoint_sub = factor(timepoint_sub,
-                                levels = c("SCRN", "RI", "MOI", "EOI"))) %>%
-  group_by(timepoint_sub, arm, species) %>%
-  summarise(avg_abun = mean(Abundance), .groups = "drop") %>%
-  filter(species %in% taxa_of_interest)
-
-## Create plot ----
-tax_of_interest_plot <- ggplot(tax_of_int_abun, aes(x = timepoint_sub, y = avg_abun, fill = species)) +
-  geom_bar(stat = "identity", position = "stack") +
-  facet_wrap(~ arm) +
-  scale_fill_manual(values = c(RColorBrewer::brewer.pal(12, "Paired"),
-                               RColorBrewer::brewer.pal(8, "Dark2"))) +
-  labs(x = "Timepoint", y = "Relative Abundance", fill = "species") +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  theme_classic(base_size = 10) +
-  labs(y = "Average relative abundance") +
-  theme(legend.position = "bottom")
-
-tax_of_interest_plot
-
-# Uncomment to save
-# ggsave("output/figures/taxa/composition/tax_of_interest_comp.pdf",
-#        tax_of_interest_plot,
-#        height = 5,
-#        width = 7.6)

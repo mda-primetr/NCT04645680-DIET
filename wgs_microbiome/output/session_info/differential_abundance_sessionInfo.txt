@@ -1,0 +1,62 @@
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS Tahoe 26.7.3
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/Chicago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] ANCOMBC_2.12.0   Maaslin2_1.22.0  ggrepel_0.9.6    readxl_1.4.5     lubridate_1.9.4  forcats_1.0.1   
+ [7] stringr_1.6.0    readr_2.1.6      tidyr_1.3.1      tibble_3.3.0     tidyverse_2.0.0  purrr_1.2.0     
+[13] emmeans_1.11.2-8 car_3.1-3        carData_3.0-5    lme4_1.1-38      Matrix_1.7-4     ggpubr_0.6.2    
+[19] ggplot2_4.0.1    ape_5.8-1        vegan_2.7-2      permute_0.9-8    microViz_0.12.7  phyloseq_1.54.0 
+[25] dplyr_1.1.4     
+
+loaded via a namespace (and not attached):
+  [1] splines_4.5.1           cellranger_1.1.0        rpart_4.1.24            lifecycle_1.0.4        
+  [5] Rdpack_2.6.4            rstatix_0.7.3           edgeR_4.8.0             doParallel_1.0.17      
+  [9] lattice_0.22-7          MASS_7.3-65             backports_1.5.0         magrittr_2.0.4         
+ [13] limma_3.66.0            Hmisc_5.2-4             rmarkdown_2.30          doRNG_1.8.6.2          
+ [17] gld_2.6.8               pbapply_1.7-4           cowplot_1.2.0           DBI_1.2.3              
+ [21] minqa_1.2.8             RColorBrewer_1.1-3      ade4_1.7-23             multcomp_1.4-29        
+ [25] abind_1.4-8             glmmTMB_1.1.14          expm_1.0-0              Rtsne_0.17             
+ [29] BiocGenerics_0.56.0     hash_2.2.6.3            nnet_7.3-20             TH.data_1.1-5          
+ [33] sandwich_3.1-1          GenomeInfoDbData_1.2.14 IRanges_2.44.0          S4Vectors_0.48.0       
+ [37] pbkrtest_0.5.5          microbiome_1.30.0       codetools_0.2-20        getopt_1.20.4          
+ [41] energy_1.7-12           tidyselect_1.2.1        UCSC.utils_1.4.0        farver_2.1.2           
+ [45] gmp_0.7-5               stats4_4.5.1            base64enc_0.1-3         Seqinfo_1.0.0          
+ [49] jsonlite_2.0.0          multtest_2.66.0         e1071_1.7-16            Formula_1.2-5          
+ [53] survival_3.8-3          iterators_1.0.14        systemfonts_1.3.1       foreach_1.5.2          
+ [57] tools_4.5.1             ragg_1.5.0              DescTools_0.99.60       Rcpp_1.1.0             
+ [61] glue_1.8.0              gridExtra_2.3           xfun_0.54               mgcv_1.9-3             
+ [65] GenomeInfoDb_1.44.3     numDeriv_2016.8-1.1     withr_3.0.2             fastmap_1.2.0          
+ [69] boot_1.3-32             rhdf5filters_1.22.0     digest_0.6.39           timechange_0.3.0       
+ [73] R6_2.6.1                estimability_1.5.1      textshaping_1.0.4       colorspace_2.1-2       
+ [77] gtools_3.9.5            generics_0.1.4          data.table_1.17.8       robustbase_0.99-6      
+ [81] class_7.3-23            CVXR_1.0-15             httr_1.4.7              htmlwidgets_1.6.4      
+ [85] pkgconfig_2.0.3         gtable_0.3.6            Exact_3.3               Rmpfr_1.1-2            
+ [89] S7_0.2.1                XVector_0.50.0          pcaPP_2.0-5             htmltools_0.5.9        
+ [93] TMB_1.9.18              biomformat_1.38.0       logging_0.10-108        scales_1.4.0           
+ [97] Biobase_2.70.0          lmom_3.2                optparse_1.7.5          reformulas_0.4.4       
+[101] knitr_1.50              rstudioapi_0.17.1       tzdb_0.5.0              reshape2_1.4.5         
+[105] coda_0.19-4.1           checkmate_2.3.3         nlme_3.1-168            nloptr_2.2.1           
+[109] proxy_0.4-27            zoo_1.8-14              rhdf5_2.52.1            rootSolve_1.8.2.4      
+[113] parallel_4.5.1          foreign_0.8-90          pillar_1.11.1           grid_4.5.1             
+[117] vctrs_0.6.5             xtable_1.8-4            cluster_2.1.8.1         htmlTable_2.4.3        
+[121] evaluate_1.0.5          locfit_1.5-9.12         mvtnorm_1.3-3           cli_3.6.5              
+[125] compiler_4.5.1          rlang_1.1.6             crayon_1.5.3            rngtools_1.5.2         
+[129] ggsignif_0.6.4          labeling_0.4.3          plyr_1.8.9              fs_1.6.6               
+[133] writexl_1.5.4           stringi_1.8.7           lmerTest_3.1-3          gsl_2.1-9              
+[137] Biostrings_2.78.0       hms_1.1.4               bit64_4.6.0-1           Rhdf5lib_1.32.0        
+[141] statmod_1.5.1           haven_2.5.5             rbibutils_2.4           igraph_2.2.1           
+[145] broom_1.0.10            biglm_0.9-3             DEoptimR_1.1-4          bit_4.6.0              

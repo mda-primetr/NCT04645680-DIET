@@ -81,6 +81,8 @@ alpha_anova_plot_tp <- ggarrange(alpha_plot_tp,
 
 alpha_anova_plot_tp
 
+writeLines(capture.output(sessionInfo()), "output/session_info/alpha_diversity_sessionInfo.txt")
+# Uncomment to save plot
 # ggsave("output/figures/alpha_diversity/alpha_timepoint_sub.pdf",
 #        alpha_anova_plot_tp,
 #        height = 6,

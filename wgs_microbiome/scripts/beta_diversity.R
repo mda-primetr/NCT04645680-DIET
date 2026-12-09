@@ -257,6 +257,8 @@ dist_plot_scrn_sub <- plot_scrn_sub_emmeans(
 )
 dist_plot_scrn_sub
 
+
+# Uncomment to save plot
 # ggsave("output/figures/beta_diversity/dist_from_scrn_sub.pdf",
 #        dist_plot_scrn_sub,
 #        height = 5.5,
@@ -324,8 +326,7 @@ pcoa_scrn_plot <- pcoa_df_scrn %>%
                   formatC(pcoa_scrn$values$Relative_eig[2] * 100, digits = 2, format = "f"), "%)"),
        color = "Arm")
 
-pcoa_scrn_plot
-
+# Create version with anova table
 pcoa_scrn_plot_anova <- ggarrange(pcoa_scrn_plot,
                                   NULL,
                                   ggtexttable(adonis_df_scrn,
@@ -334,7 +335,14 @@ pcoa_scrn_plot_anova <- ggarrange(pcoa_scrn_plot,
                                   heights = c(3, 0.3, 1))
 pcoa_scrn_plot_anova
 
-ggsave("output/figures/taxa/beta_diversity/beta_arm_scrn.pdf",
-       pcoa_scrn_plot_anova,
-       height = 6.3,
-       width = 6.3)
+#Uncomment to save plot
+# ggsave("output/figures/taxa/beta_diversity/beta_arm_scrn.pdf",
+#        pcoa_scrn_plot_anova,
+#        height = 6.3,
+#        width = 6.3)
+
+
+
+
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/beta_diversity_sessionInfo.txt")

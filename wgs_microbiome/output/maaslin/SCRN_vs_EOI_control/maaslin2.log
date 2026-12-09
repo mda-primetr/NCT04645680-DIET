@@ -1,48 +1,48 @@
-2026-12-07 15:45:20.143919 INFO::Writing function arguments to log file
-2026-12-07 15:45:20.145453 DEBUG::Function arguments
-2026-12-07 15:45:20.145836 DEBUG::Output folder: output/maaslin/SCRN_vs_EOI_control
-2026-12-07 15:45:20.146206 DEBUG::Min Abundance: 400.000000
-2026-12-07 15:45:20.146523 DEBUG::Min Prevalence: 0.300000
-2026-12-07 15:45:20.146834 DEBUG::Normalization: TMM
-2026-12-07 15:45:20.14714 DEBUG::Transform: NONE
-2026-12-07 15:45:20.147504 DEBUG::Analysis method: NEGBIN
-2026-12-07 15:45:20.147869 DEBUG::Max significance: 0.250000
-2026-12-07 15:45:20.148142 DEBUG::Random effects: patient
-2026-12-07 15:45:20.148427 DEBUG::Fixed effects: timepoint_sub
-2026-12-07 15:45:20.148701 DEBUG::Correction method: BH
-2026-12-07 15:45:20.149074 DEBUG::Standardize: TRUE
-2026-12-07 15:45:20.149456 DEBUG::Cores: 25
-2026-12-07 15:45:20.149769 INFO::Verifying options selected are valid
-2026-12-07 15:45:20.150452 INFO::Determining format of input files
-2026-12-07 15:45:20.151154 INFO::Input format is data samples as columns and metadata samples as rows
-2026-12-07 15:45:20.152562 DEBUG::Transformed data so samples are rows
-2026-12-07 15:45:20.153225 DEBUG::A total of 18 samples were found in both the data and metadata
-2026-12-07 15:45:20.153477 DEBUG::Reordering data/metadata to use same sample ordering
-2026-12-07 15:45:20.15554 INFO::Formula for random effects: expr ~ (1 | patient)
-2026-12-07 15:45:20.156203 INFO::Formula for fixed effects: expr ~  timepoint_sub
-2026-12-07 15:45:20.156722 INFO::Factor detected for categorial metadata 'timepoint_sub'. Provide a reference argument or manually set factor ordering to change reference level.
-2026-12-07 15:45:20.157226 INFO::Filter data based on min abundance and min prevalence
-2026-12-07 15:45:20.157687 INFO::Total samples in data: 18
-2026-12-07 15:45:20.158203 INFO::Min samples required with min abundance for a feature not to be filtered: 5.400000
-2026-12-07 15:45:20.16105 INFO::Total filtered features: 303
-2026-12-07 15:45:20.161721 INFO::Filtered feature names from abundance and prevalence filtering: X698, X15506, X15507, X14784, X14773, X14778, X14790, X14816, X14397, X14749, X14737, X109036, X14740, X14739, X991, X14348, X14386, X17008, X15897, X15898, X15899, X15904, X15903, X16957, X15894, X15895, X69229, X17130, X33750, X15874, X15875, X15478, X15480, X17132, X17137, X17147, X17195, X17148, X17149, X17151, X17152, X17153, X17154, X15488, X17300, X15494, X17228, X17241, X17234, X17244, X17256, X17247, X16794, X8255, X7985, X7984, X8025, X8028, X97158, X8053, X8047, X8059, X8071, X8130, X8021, X8003, X7249, X7142, X7144, X7082, X7106, X7097, X7114, X7115, X96977, X7202, X6846, X6847, X6571, X6750, X6753, X6754, X6744, X6769, X6771, X4026, X4035, X4041, X6796, X4044, X6936, X6939, X6952, X6956, X5809, X5736, X5792, X5763, X6191, X6172, X6173, X6174, X6177, X6179, X6178, X4116, X4080, X6139, X6140, X6141, X4531, X3961, X3926, X3920, X3922, X4438, X71281, X5191, X5190, X4989, X4893, X4909, X4910, X4886, X5068, X5087, X5075, X5082, X29380, X5200, X4777, X71449, X4701, X4705, X29435, X4699, X4716, X4753, X4725, X4750, X4760, X4761, X4762, X4763, X4741, X4706, X4711, X4712, X5045, X4682, X4529, X59711, X5117, X5111, X4652, X7256, X4674, X4675, X4961, X4553, X4595, X48424, X29302, X4619, X4006, X4587, X101908, X4626, X4628, X66067, X4622, X4623, X4572, X4771, X4772, X4774, X4775, X4767, X4768, X4691, X4871, X4828, X4824, X25497, X4815, X29375, X48013, X4798, X47659, X4867, X82545, X109650, X29340, X14142, X14125, X29342, X14027, X14974, X72833, X29304, X109644, X15145, X15146, X15149, X15150, X29334, X29328, X15125, X79840, X15134, X15137, X105802, X79823, X79833, X28985, X7258, X53706, X15090, X15091, X15087, X4327, X14895, X14890, X72336, X14851, X4280, X14962, X14837, X14912, X53821, X14839, X82503, X14965, X14960, X53461, X79822, X72786, X72777, X15295, X25547, X29347, X7253, X4422, X135773, X19882, X9202, X8769, X9224, X1785, X1782, X1784, X2325, X2326, X2328, X2317, X2311, X2293, X2296, X2300, X2299, X1977, X1941, X1965, X2173, X1812, X1813, X1815, X1890, X1903, X1855, X1857, X1858, X1860, X1862, X1846, X1798, X1670, X1679, X1617, X1613, X1626, X1699, X15467, X15471, X15470, X15463, X9346, X9260, X9262, X9286, X9387, X69135, X9712, X10207, X10084, X10086, X10119, X10116, X10114, X10115, X10133, X10130, X12320
-2026-12-07 15:45:20.163817 INFO::Total filtered features with variance filtering: 0
-2026-12-07 15:45:20.164434 INFO::Filtered feature names from variance filtering:
-2026-12-07 15:45:20.164954 INFO::Running selected normalization method: TMM
-2026-12-07 15:45:20.889912 INFO::Applying z-score to standardize continuous metadata
-2026-12-07 15:45:20.892878 INFO::Running selected transform method: NONE
-2026-12-07 15:45:20.893575 INFO::Running selected analysis method: NEGBIN
-2026-12-07 15:45:20.89431 INFO::Creating cluster of 25 R processes
-2026-12-07 15:45:34.245574 INFO::Counting total values for each feature
-2026-12-07 15:45:34.249989 INFO::Writing filtered data to file output/maaslin/SCRN_vs_EOI_control/features/filtered_data.tsv
-2026-12-07 15:45:34.252775 INFO::Writing filtered, normalized data to file output/maaslin/SCRN_vs_EOI_control/features/filtered_data_norm.tsv
-2026-12-07 15:45:34.255349 INFO::Writing filtered, normalized, transformed data to file output/maaslin/SCRN_vs_EOI_control/features/filtered_data_norm_transformed.tsv
-2026-12-07 15:45:34.257719 WARNING::Deleting existing residuals file: output/maaslin/SCRN_vs_EOI_control/fits/residuals.rds
-2026-12-07 15:45:34.258742 INFO::Writing residuals to file output/maaslin/SCRN_vs_EOI_control/fits/residuals.rds
-2026-12-07 15:45:34.260047 WARNING::Deleting existing fitted file: output/maaslin/SCRN_vs_EOI_control/fits/fitted.rds
-2026-12-07 15:45:34.260888 INFO::Writing fitted values to file output/maaslin/SCRN_vs_EOI_control/fits/fitted.rds
-2026-12-07 15:45:34.26199 WARNING::Deleting existing ranef file: output/maaslin/SCRN_vs_EOI_control/fits/ranef.rds
-2026-12-07 15:45:34.262801 INFO::Writing extracted random effects to file output/maaslin/SCRN_vs_EOI_control/fits/ranef.rds
-2026-12-07 15:45:34.263667 INFO::Writing all results to file (ordered by increasing q-values): output/maaslin/SCRN_vs_EOI_control/all_results.tsv
-2026-12-07 15:45:34.265084 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.250000 ) to file (ordered by increasing q-values): output/maaslin/SCRN_vs_EOI_control/significant_results.tsv
-2026-12-07 15:45:34.265838 INFO::Writing heatmap of significant results to file: output/maaslin/SCRN_vs_EOI_control/heatmap.pdf
+2026-12-09 15:07:33.630469 INFO::Writing function arguments to log file
+2026-12-09 15:07:34.123924 DEBUG::Function arguments
+2026-12-09 15:07:34.127075 DEBUG::Output folder: output/maaslin/SCRN_vs_EOI_control
+2026-12-09 15:07:34.127335 DEBUG::Min Abundance: 400.000000
+2026-12-09 15:07:34.12761 DEBUG::Min Prevalence: 0.300000
+2026-12-09 15:07:34.127966 DEBUG::Normalization: TMM
+2026-12-09 15:07:34.128388 DEBUG::Transform: NONE
+2026-12-09 15:07:34.12875 DEBUG::Analysis method: NEGBIN
+2026-12-09 15:07:34.129043 DEBUG::Max significance: 0.250000
+2026-12-09 15:07:34.129281 DEBUG::Random effects: patient
+2026-12-09 15:07:34.129472 DEBUG::Fixed effects: timepoint_sub
+2026-12-09 15:07:34.129668 DEBUG::Correction method: BH
+2026-12-09 15:07:34.129858 DEBUG::Standardize: TRUE
+2026-12-09 15:07:34.130036 DEBUG::Cores: 25
+2026-12-09 15:07:34.130273 INFO::Verifying options selected are valid
+2026-12-09 15:07:34.166393 INFO::Determining format of input files
+2026-12-09 15:07:34.167091 INFO::Input format is data samples as columns and metadata samples as rows
+2026-12-09 15:07:34.404274 DEBUG::Transformed data so samples are rows
+2026-12-09 15:07:34.405637 DEBUG::A total of 18 samples were found in both the data and metadata
+2026-12-09 15:07:34.405931 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-09 15:07:34.407587 INFO::Formula for random effects: expr ~ (1 | patient)
+2026-12-09 15:07:34.408269 INFO::Formula for fixed effects: expr ~  timepoint_sub
+2026-12-09 15:07:34.408747 INFO::Factor detected for categorial metadata 'timepoint_sub'. Provide a reference argument or manually set factor ordering to change reference level.
+2026-12-09 15:07:34.409199 INFO::Filter data based on min abundance and min prevalence
+2026-12-09 15:07:34.409715 INFO::Total samples in data: 18
+2026-12-09 15:07:34.410137 INFO::Min samples required with min abundance for a feature not to be filtered: 5.400000
+2026-12-09 15:07:34.413538 INFO::Total filtered features: 303
+2026-12-09 15:07:34.414163 INFO::Filtered feature names from abundance and prevalence filtering: X698, X15506, X15507, X14784, X14773, X14778, X14790, X14816, X14397, X14749, X14737, X109036, X14740, X14739, X991, X14348, X14386, X17008, X15897, X15898, X15899, X15904, X15903, X16957, X15894, X15895, X69229, X17130, X33750, X15874, X15875, X15478, X15480, X17132, X17137, X17147, X17195, X17148, X17149, X17151, X17152, X17153, X17154, X15488, X17300, X15494, X17228, X17241, X17234, X17244, X17256, X17247, X16794, X8255, X7985, X7984, X8025, X8028, X97158, X8053, X8047, X8059, X8071, X8130, X8021, X8003, X7249, X7142, X7144, X7082, X7106, X7097, X7114, X7115, X96977, X7202, X6846, X6847, X6571, X6750, X6753, X6754, X6744, X6769, X6771, X4026, X4035, X4041, X6796, X4044, X6936, X6939, X6952, X6956, X5809, X5736, X5792, X5763, X6191, X6172, X6173, X6174, X6177, X6179, X6178, X4116, X4080, X6139, X6140, X6141, X4531, X3961, X3926, X3920, X3922, X4438, X71281, X5191, X5190, X4989, X4893, X4909, X4910, X4886, X5068, X5087, X5075, X5082, X29380, X5200, X4777, X71449, X4701, X4705, X29435, X4699, X4716, X4753, X4725, X4750, X4760, X4761, X4762, X4763, X4741, X4706, X4711, X4712, X5045, X4682, X4529, X59711, X5117, X5111, X4652, X7256, X4674, X4675, X4961, X4553, X4595, X48424, X29302, X4619, X4006, X4587, X101908, X4626, X4628, X66067, X4622, X4623, X4572, X4771, X4772, X4774, X4775, X4767, X4768, X4691, X4871, X4828, X4824, X25497, X4815, X29375, X48013, X4798, X47659, X4867, X82545, X109650, X29340, X14142, X14125, X29342, X14027, X14974, X72833, X29304, X109644, X15145, X15146, X15149, X15150, X29334, X29328, X15125, X79840, X15134, X15137, X105802, X79823, X79833, X28985, X7258, X53706, X15090, X15091, X15087, X4327, X14895, X14890, X72336, X14851, X4280, X14962, X14837, X14912, X53821, X14839, X82503, X14965, X14960, X53461, X79822, X72786, X72777, X15295, X25547, X29347, X7253, X4422, X135773, X19882, X9202, X8769, X9224, X1785, X1782, X1784, X2325, X2326, X2328, X2317, X2311, X2293, X2296, X2300, X2299, X1977, X1941, X1965, X2173, X1812, X1813, X1815, X1890, X1903, X1855, X1857, X1858, X1860, X1862, X1846, X1798, X1670, X1679, X1617, X1613, X1626, X1699, X15467, X15471, X15470, X15463, X9346, X9260, X9262, X9286, X9387, X69135, X9712, X10207, X10084, X10086, X10119, X10116, X10114, X10115, X10133, X10130, X12320
+2026-12-09 15:07:34.415981 INFO::Total filtered features with variance filtering: 0
+2026-12-09 15:07:34.416479 INFO::Filtered feature names from variance filtering:
+2026-12-09 15:07:34.41689 INFO::Running selected normalization method: TMM
+2026-12-09 15:07:34.9945 INFO::Applying z-score to standardize continuous metadata
+2026-12-09 15:07:34.997297 INFO::Running selected transform method: NONE
+2026-12-09 15:07:34.998053 INFO::Running selected analysis method: NEGBIN
+2026-12-09 15:07:35.032524 INFO::Creating cluster of 25 R processes
+2026-12-09 15:07:47.08966 INFO::Counting total values for each feature
+2026-12-09 15:07:47.093858 INFO::Writing filtered data to file output/maaslin/SCRN_vs_EOI_control/features/filtered_data.tsv
+2026-12-09 15:07:47.097282 INFO::Writing filtered, normalized data to file output/maaslin/SCRN_vs_EOI_control/features/filtered_data_norm.tsv
+2026-12-09 15:07:47.09975 INFO::Writing filtered, normalized, transformed data to file output/maaslin/SCRN_vs_EOI_control/features/filtered_data_norm_transformed.tsv
+2026-12-09 15:07:47.102059 WARNING::Deleting existing residuals file: output/maaslin/SCRN_vs_EOI_control/fits/residuals.rds
+2026-12-09 15:07:47.103212 INFO::Writing residuals to file output/maaslin/SCRN_vs_EOI_control/fits/residuals.rds
+2026-12-09 15:07:47.104354 WARNING::Deleting existing fitted file: output/maaslin/SCRN_vs_EOI_control/fits/fitted.rds
+2026-12-09 15:07:47.105292 INFO::Writing fitted values to file output/maaslin/SCRN_vs_EOI_control/fits/fitted.rds
+2026-12-09 15:07:47.106382 WARNING::Deleting existing ranef file: output/maaslin/SCRN_vs_EOI_control/fits/ranef.rds
+2026-12-09 15:07:47.107204 INFO::Writing extracted random effects to file output/maaslin/SCRN_vs_EOI_control/fits/ranef.rds
+2026-12-09 15:07:47.107996 INFO::Writing all results to file (ordered by increasing q-values): output/maaslin/SCRN_vs_EOI_control/all_results.tsv
+2026-12-09 15:07:47.109377 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.250000 ) to file (ordered by increasing q-values): output/maaslin/SCRN_vs_EOI_control/significant_results.tsv
+2026-12-09 15:07:47.110151 INFO::Writing heatmap of significant results to file: output/maaslin/SCRN_vs_EOI_control/heatmap.pdf

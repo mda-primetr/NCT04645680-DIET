@@ -117,3 +117,5 @@ physeq_rarefied_filtered <- rarefy_even_depth(physeq_unrarefied_filtered,
 saveRDS(physeq_rarefied_filtered,
         "data/phyloseq_rarefied.rds")
 
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/create_phyloseq_sessionInfo.txt")
