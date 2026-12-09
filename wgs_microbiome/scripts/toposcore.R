@@ -92,4 +92,4 @@ topo_bar_tsub
 
 
 # Uncomment to save
-#ggsave("output/figures/toposcore/topo_bar_timepoint_sub.pdf", topo_bar_tsub, height = 4, width = 5.8)
+#ggsave("output/figures/topo_bar_timepoint_sub.pdf", topo_bar_tsub, height = 4, width = 5.8)

@@ -257,7 +257,7 @@ dist_plot_scrn_sub <- plot_scrn_sub_emmeans(
 )
 dist_plot_scrn_sub
 
-# ggsave("output/figures/taxa/beta_diversity/dist_from_scrn_sub.pdf",
+# ggsave("output/figures/beta_diversity/dist_from_scrn_sub.pdf",
 #        dist_plot_scrn_sub,
 #        height = 5.5,
 #        width = 8)

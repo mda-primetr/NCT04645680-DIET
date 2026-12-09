@@ -81,7 +81,7 @@ alpha_anova_plot_tp <- ggarrange(alpha_plot_tp,
 
 alpha_anova_plot_tp
 
-# ggsave("output/figures/taxa/alpha_diversity/alpha_timepoint_sub.pdf",
+# ggsave("output/figures/alpha_diversity/alpha_timepoint_sub.pdf",
 #        alpha_anova_plot_tp,
 #        height = 6,
 #        width = 6.5)

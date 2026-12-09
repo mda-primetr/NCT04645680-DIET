@@ -336,7 +336,7 @@ scrn_eoi_volc_plots
 
 # Uncomment to save plots ----
 
-# fig_output_dir <- "output/figures/taxa/differential_abundance"
+# fig_output_dir <- "output/figures/differential_abundance"
 # dir.create(fig_output_dir, recursive = TRUE, showWarnings = FALSE)
 # 
 # ggsave(file.path(fig_output_dir, "arm_ancombc2_EOI_volcano.pdf"),

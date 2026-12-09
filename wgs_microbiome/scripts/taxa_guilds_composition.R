@@ -69,23 +69,23 @@ tax_guilds_comp_plots
 
 # Uncomment to save plots
 # 
-walk(.x = guilds,
-     ~ {
-
-       # Extract plot
-       plot <- tax_guilds_comp_plots[[.x]]
-
-       # Set file name for plot
-       plot_filename <- paste0(.x, "_guild_comp_plot.pdf")
-
-       # Set file path
-       path <- paste0("output/figures/taxa/composition/", plot_filename)
-
-       # Save plot
-       ggsave(path,
-              plot,
-              dpi = 400,
-              height = 5,
-              width = 7.6)
-
-     })
+# walk(.x = guilds,
+#      ~ {
+# 
+#        # Extract plot
+#        plot <- tax_guilds_comp_plots[[.x]]
+# 
+#        # Set file name for plot
+#        plot_filename <- paste0(.x, "_guild_comp_plot.pdf")
+# 
+#        # Set file path
+#        path <- paste0("output/figures/", plot_filename)
+# 
+#        # Save plot
+#        ggsave(path,
+#               plot,
+#               dpi = 400,
+#               height = 5,
+#               width = 7.6)
+# 
+#      })
