@@ -90,6 +90,7 @@ topo_bar_tsub <- ggplot(bar_df, aes(x = timepoint_sub, y = prop, fill = sig)) +
 
 topo_bar_tsub
 
-
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/toposcore_sessionInfo.txt")
 # Uncomment to save
 #ggsave("output/figures/topo_bar_timepoint_sub.pdf", topo_bar_tsub, height = 4, width = 5.8)

@@ -110,7 +110,7 @@ Analyses were run in R, with SAS for the baseline and dietary intake analyses. R
 | Survival | survival, survminer, coxphf |
 | Data and plotting | tidyverse, ggplot2, ggrepel, ggh4x |
 
-`sessionInfo.txt` files for the GSRS and quality of life analyses record package versions used for those outputs.
+`sessionInfo.txt` files for the microbiome, metabolomics, GSRS, and quality of life analyses record package versions used for those outputs.
 
 ## Reproducing figures
 
