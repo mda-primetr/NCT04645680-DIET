@@ -68,9 +68,6 @@ run_comparison <- function(log_mat, raw_mat, meta, ids, var, lv, paired, compari
 for (matrix_type in c("serum", "stool")) {
   
   # Load data ----
-  # Compiled by compile_metabolomics_data.R. Samples are already selected (SCRN, RI, MOI, EOI),
-  # one per patient per timepoint_sub. The stool Metabolon file is median-scaled with the vendor's
-  # minimum imputation already applied, so the half-minimum step does nothing there.
   met_df <- read_excel(file.path("data",
                                  paste0(matrix_type, "_metabolomics_data.xlsx")),
                        sheet = "global")
