@@ -1,0 +1,40 @@
+Linear mixed model fit by REML. t-tests use Satterthwaite's method ['lmerModLmerTest']
+Formula: sum ~ Time_num * Group + (1 | Onstudy.ID)
+   Data: dat
+
+REML criterion at convergence: 2815
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.6141 -0.5617 -0.0634  0.4318  4.6485 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ Onstudy.ID (Intercept)  6.025   2.455   
+ Residual               13.322   3.650   
+Number of obs: 504, groups:  Onstudy.ID, 42
+
+Fixed effects:
+                     Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept)           5.78070    0.81459  76.79652   7.096 5.52e-10 ***
+Time_num             -0.44060    0.07881 460.00000  -5.591 3.88e-08 ***
+GroupFiber            0.95367    1.01597  76.79652   0.939    0.351    
+Time_num:GroupFiber   0.12002    0.09829 460.00000   1.221    0.223    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) Tim_nm GrpFbr
+Time_num    -0.532              
+GroupFiber  -0.802  0.427       
+Tm_nm:GrpFb  0.427 -0.802 -0.532
+
+
+Type III ANOVA table:
+Type III Analysis of Variance Table with Satterthwaite's method
+               Sum Sq Mean Sq NumDF DenDF F value    Pr(>F)    
+Time_num       798.94  798.94     1 460.0 59.9691 6.193e-14 ***
+Group           11.74   11.74     1  76.8  0.8811    0.3508    
+Time_num:Group  19.86   19.86     1 460.0  1.4910    0.2227    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

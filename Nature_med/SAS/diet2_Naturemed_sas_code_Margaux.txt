@@ -1,0 +1,401 @@
+
+
+
+/* Import the table in the SAS environnement -----------------------------------------*/
+
+proc import datafile = "enter path of the file where the table is stored here\sample_description.xlsx"                                                                                                                    
+	        out=sample_description                                                                                                                                                                                                                           
+	        DBMS=xlsx
+			replace;  
+	        Getnames = yes;  
+			options validvarname=v7;                                                                                                                                                                                                                             
+	run; /* Used for main Table 1 + proportional weight change (extended data fig 1 C)*/
+
+
+proc import datafile = "enter path of the file where the table is stored here\longit_diet_phase2.xlsx"                                                                                                             
+	        out=longit_diet_phase2                                                                                                                                                                                                                           
+	        DBMS=xlsx
+			replace;  
+	        Getnames = yes;  
+			options validvarname=v7;                                                                                                                                                                                                                             
+	run; *Used for nutrients plots (Main fig 1-G, extended data figure 1 D, E anf F) and for the table S2 ;
+
+
+
+
+
+				/* ------------------------------------------------------------------------------------------------------*/
+					/* ------ Table 1. Baseline Characterisitcs of participants in the Phase II RCT -----*/
+				/* ------------------------------------------------------------------------------------------------------*/
+
+
+/* -------------
+- overall ------
+------------- */
+/*mean of continuous variables ------------------------*/
+proc means data=sample_description;
+var age total_fiber_mean fiber_2000_kcal_mean ipaq_h_week; 
+run;
+
+
+/*frequency of categorical variables -------------------*/
+proc freq data=sample_description;
+tables  Female1M0 White1O2 Hispanic1No0 Cutaneous1Mucosal2Acral3Unknown4 cohort stage_2 
+		PD1monotherapy1_PD1CTLA4combo2_P bmi_cate_screening;
+run;
+
+
+
+
+/* ---------------------
+- stratified by arm ----
+--------------------- */
+
+/* Continuous variables ------------------------------------------*/
+*mean between arms;
+proc sort data=sample_description; by arm; run;
+proc means data=sample_description;
+var age total_fiber_mean fiber_2000_kcal_mean ipaq_h_week; 
+by arm; run;
+
+*p-values testing mean differences between arms, by Mann-Whitney U test;
+proc npar1way data=sample_description wilcoxon;
+class arm;
+var age fiber_2000_kcal_mean total_fiber_mean ipaq_h_week ;
+run;
+
+/* Categorical variables ------------------------------------------*/
+* displays frequency for each categories between arm, computing chi-square and Fisher’s exact chi-square tests;
+	proc freq data=sample_description;
+	tables  arm*Female1M0 arm*White1O2 arm*Hispanic1No0 arm*Cutaneous1Mucosal2Acral3Unknown4 arm*cohort arm*stage_2 
+			arm*PD1monotherapy1_PD1CTLA4combo2_P arm*bmi_cate_screening / chisq exact expected; run;
+
+
+
+
+
+			/* ------------------------------------------------------------------------------------------------------------------*/
+			   	 /* ---- MAIN FIGURE 1.G - Spaghetti plot showing dietary fiber intake of participants in the Phase 2 RCT ---- */
+			/* ------------------------------------------------------------------------------------------------------------------*/
+
+
+/* Creating a format for axis label - used in proc sgplot bellow -------------------------------------------------------*/
+proc format; value xaxis_with_screen
+	0 = "SC"
+	1 = "EQ"
+	2 = "W1"
+	3 = "W2"
+	4 = "W3"
+	5 = "W4"
+	6 = "W5"
+	7 = "W6"
+	8 = "W7"
+	9 = "W8"
+	10 = "W9"
+	11 = "W10";
+run;
+
+
+/* spaghetti plot showing dietary fiber consumption (g per 2000kcal) during screening and intervention, by arm -------------------*/
+ods graphics / width=12in height=8in;
+proc sgplot data=longit_diet_phase2 noborder;
+	series x=week_number y=fiber_2000_kcal_mean /
+		group=id colorresponse=control colormodel=(DEYG STY) lineattrs=(pattern=solid) smoothconnect;
+
+	keylegend/location=outside position=bottomright ;
+	inset (' '= "Dietary fiber consumption: weekly averages of 7-day food records") / position=top textattrs=(size=12pt);
+
+
+	xaxis label="week" 
+		valuesformat=xaxis_with_screen.
+		values=(0 to 11 by 1)
+		labelattrs=(size=12pt) 
+		valueattrs=(size=9.5pt); 
+	Yaxis label= "Daily grams standardized for energy (per 2000 kcal)"
+		values=(0 to 70 by 10)
+		labelattrs=(size=12pt) 		
+		valueattrs=(size=9.5pt);
+run;
+
+
+
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------*/
+	/* ------  EXTENDED DATA FIG. 1: C - Box plot comparing the relative rate of weight change (% per week) between study arms   -----*/
+/* --------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+*format for x axis - used in proc sgplot bellow ----;
+proc format; value formatcontrol
+1 = "Control"
+0 = "High Fiber";
+run;
+
+
+*Box plot comparing the relative rate of weight change (% per week) between study arms -----;
+ods graphics / width=12in height=8in ;
+proc sgplot data=sample_description noborder ;
+styleattrs datacolors=(DEYG STY) datacontrastcolors=(DEYG STY);
+
+	vbox prop_weight_diff_timeunit / category=control group=control transparency=0.2 meanattrs=(size=0); 
+	scatter x=control y=prop_weight_diff_timeunit / group=control markerattrs=(symbol=ciclefilled color=black);
+
+		inset (' '= "Relative rate of weight change (% per week) by arm") / position=top textattrs=(size=16pt);
+
+	xaxis  
+		reverse 
+		display=none;
+
+	Yaxis label= "Relative rate of weight change (% per week)"
+		values=(-3.5 to 1 by 0.5)
+		labelattrs=(size=12pt) 		
+		valueattrs=(size=9.5pt);
+
+format control formatcontrol.; 
+refline 0 / axis=y lineattrs=(color=black);
+
+run;
+
+* p-value comparing the relative rate of weight change by arm, by Mann Whitney U test----;
+proc npar1way data=sample_description wilcoxon;
+class control;
+var prop_weight_diff_timeunit;
+run;
+
+
+
+
+	/* ---------------------------------------------------------------------------------------------------------------------------------------*/		     /* ---- EXTENDED DATA FIG. 1: D TO F - Macronutrients consumption across high fiber and control arms in the Phase II RCT ---- */
+	/* --------------------------------------------------------------------------------------------------------------------------------------*/
+
+/* Creating a format for axis label - used for all extended fig1 D to F figures in the proc sgplot -------------------------------------------------*/
+proc format; value xaxis_with_screen
+	0 = "SC"
+	1 = "EQ"
+	2 = "W1"
+	3 = "W2"
+	4 = "W3"
+	5 = "W4"
+	6 = "W5"
+	7 = "W6"
+	8 = "W7"
+	9 = "W8"
+	10 = "W9"
+	11 = "W10";
+run;
+
+
+*Spaghetti plot depicting proportion (%) of total enery from fat based on 7 days food records, by arm  --------;
+ods graphics / width=12in height=8in;
+proc sgplot data=longit_diet_phase2 noborder;
+	series x=week_number y=percent_kcal_fat_mean /
+		group=id colorresponse=control colormodel=(DEYG STY) lineattrs=(pattern=solid) smoothconnect;
+
+	keylegend/location=outside position=bottomright ;
+	inset (' '= "Fat consumption: weekly averages of 7-day food records") / position=top textattrs=(size=16pt);
+
+
+	xaxis label="week" 
+		values=(0 to 11 by 1)
+		valuesformat=xaxis_with_screen.
+		labelattrs=(size=13pt) 
+		valueattrs=(size=9.5pt); 
+	Yaxis label= "Percent calories from fat"
+		values=(0 to 100 by 10)
+		labelattrs=(size=13pt) 		
+		valueattrs=(size=9.5pt);
+run;
+
+
+*Spaghetti plot depicting proportion (%) of total enery from carbohydrate based on 7 days food records, by arm  --------;
+ods graphics / width=12in height=8in;
+proc sgplot data=longit_diet_phase2 noborder;
+	series x=week_number y=percent_kcal_carb_mean /
+		group=id colorresponse=control colormodel=(DEYG STY) lineattrs=(pattern=solid) smoothconnect;
+
+	keylegend/location=outside position=bottomright ;
+	inset (' '= "Carbohydrate consumption: weekly averages of 7-day food records") / position=top textattrs=(size=16pt);
+
+	xaxis label="week" 
+		values=(0 to 11 by 1)
+		valuesformat=xaxis_with_screen.
+		labelattrs=(size=13pt) 
+		valueattrs=(size=9.5pt); 
+	Yaxis label= "Percent calories from carbohydrate"
+		values=(0 to 100 by 10)
+		labelattrs=(size=13pt) 		
+		valueattrs=(size=9.5pt);
+run;
+
+
+*Spaghetti plot depicting proportion (%) of total enery from protein based on 7 days food records, by arm  --------;
+ods graphics / width=12in height=8in;
+proc sgplot data=longit_diet_phase2 noborder;
+	series x=week_number y=percent_kcal_prot_mean /
+		group=id colorresponse=control colormodel=(DEYG STY) lineattrs=(pattern=solid) smoothconnect;
+
+	keylegend/location=outside position=bottomright ;
+	inset (' '= "Protein consumption: weekly averages of 7-day food records") / position=top textattrs=(size=16pt);
+
+	xaxis label="week" 
+		values=(0 to 11 by 1)
+		valuesformat=xaxis_with_screen.
+		labelattrs=(size=13pt) 
+		valueattrs=(size=9.5pt); 
+	Yaxis label= "Percent calories from protein"
+		values=(0 to 100 by 10)
+		labelattrs=(size=13) 		
+		valueattrs=(size=9.5pt);
+run;
+
+
+
+
+
+	/* ------------------------------------------------------------------------------------------------------------------------*/
+		/* ------ SUPPLEMENTAL TABLE S2. Nutritional profil of the Control and High Fiber arm in the Phase II  -----*/
+	/* ------------------------------------------------------------------------------------------------------------------------*/
+
+/* Select data corresponding to intervention (time_point = 2) ------------------*/
+data longit_diet_phase2_inter; set longit_diet_phase2;
+if time_point eq 2;
+run;
+
+
+/* ----------------
+ - Description ----
+----------------- */
+
+/* Mean nutrient consumption over the intervetion period, stratified by arm ---------------------------------------------------*/
+proc sort data=longit_diet_phase2_inter out=longit_diet_phase2_inter2; by arm; run;
+proc means data=longit_diet_phase2_inter2;
+var percent_kcal_prot_mean prot_animal_2000_avg prot_vege_2000_avg isoleucine_2000_avg histidine_2000_avg leucine_2000_avg lysine_2000_avg methionine_2000_avg phenylalanine_2000_avg threonine_2000_avg 
+tryptophan_2000_avg valine_2000_avg percent_kcal_carb_mean fiber_2000_kcal_mean insoluble_fiber_2000_kcal_mean soluble_fiber_2000_kcal_mean pectins_2000_avg starch_2000_avg tot_sug_2000_avg
+tot_added_sug_2000_avg glyc_index_2000_avg percent_kcal_fat_mean pct_kcal_mufa_avg pct_kcal_pufa_avg pufa_arachidonic_undiff_2000_avg pufa_linoleic_undiff_2000_avg tot_conjug_linoleic_2000_avg  
+pufa_ala_2000_avg pufa_epa_2000_avg pufa_dha_2000_avg  pct_kcal_sfa_avg beta_car_eq_2000_avg vit_b12_2000_avg vit_c_2000_avg vit_d_2000_avg vit_e_2000_avg  
+calcium_2000_avg copper_2000_avg magnesium_2000_avg manganese_2000_avg potassium_2000_avg selenium_2000_avg zinc_2000_avg percent_kcal_alc_mean sweetener_sum_2000_avg caffeine_2000_avg;
+by arm;
+run;
+
+
+/* -----------------------------------
+ - Generalized linear mixed model ----
+----------------------------------- */
+
+/* Read me ------------------------------------------------------------
+The GLMM is to assess the differencial change in nutrient consumption per week in the High Fiber arm compared to the comtrolled arm. 
+
+* The GLMM includes a fixed effect for arm, time (week_number), and the arm*time interaction. Random intercepts and random slopes for time were 
+specified at the participant level to account for within-subject correlation using an unstructured covariance matrix. These analyses were run using a macro.
+The glmm componant of the macro is required. The "isolate desired beta", "format" and "merge nutrients" sections are optional and
+intended for extracting and formatting results for reporting purposes.
+
+The macro parameters to define are the following:
+"var" : nutrient to be assessed. A loop was implemented so that multiple nutrients can be analyzed in a single run. However, for computational efficiency, it is recommended 
+to process nutrients in batches rather than submitting the whole list of nutrients at once.
+"j". numeric identifier used to label the output dataset generated for a given batch of nutrients. This faciliates tracking and merging results when analyses are run across multiple batches.
+
+If the all sections of the macro are excuted, the output result_&j includes 4 columns:
+"var": the nutrient name,
+"effect" a reminder of the isolated estimate (Beta time*arm),
+beta : showing the beta estimates of the time*arm interaction term (95%CI),
+probt: The estimates's p-value*/
+
+
+/* Define macro ------------------------------------------*/
+
+%macro glmm (var /*insert the nutrient(s)*/,j /*numeric identifier for final table reporting estimates*/);
+
+*implement a loop on "var";
+%let i=1;
+%do %until (%scan(&var, &i)=);
+%let cur_var=%scan(&var,&i);
+
+*glmm;
+proc glimmix data=longit_diet_phase2_inter;
+class id arm(ref="Control");
+model &cur_var = arm week_number arm*week_number/ solution cl;
+random intercept week_number / subject=id type=UN;
+ods output ParameterEstimates=&cur_var; *to extract betas in a data frame;
+run;
+
+/*start of the optional part*/
+*isolate desired beta, IC and P-val only (the nutrient*time interraction);
+proc sql;
+	create table &cur_var
+	as select Effect, Arm, Estimate, Upper, Lower, Probt 
+	from &cur_var 
+	where Effect = "week_number*arm" and Arm="HFDI";
+quit;
+
+
+*format;
+data &cur_var; 
+retain var effect arm beta probt;
+set &cur_var;
+Estimate=round(estimate, 0.01);
+Lower= round(Lower, 0.01);
+Upper= round(Upper, 0.01);
+Probt= round(Probt, 0.001);
+var="&cur_var";
+beta = cat(Estimate, " (", lower, ", ", Upper, ")");
+keep effect arm beta probt var;
+run;
+
+/*end of the optional part*/
+
+%let i=%eval(&i+1);
+%end;
+
+/*start of the optional part*/
+*merge all nutrients beta together - only run if "extract desired beta" and "format" were previously run;
+data trend_&j; merge &var; by var; run;
+/*end of the optional part*/
+
+%mend;
+
+
+
+/* Run macro in batches of nutrients --------------------------------------------*/
+*proteins;
+%glmm(percent_kcal_prot_mean prot_animal_2000_avg prot_vege_2000_avg isoleucine_2000_avg histidine_2000_avg leucine_2000_avg lysine_2000_avg methionine_2000_avg 
+phenylalanine_2000_avg threonine_2000_avg tryptophan_2000_avg valine_2000_avg, 1);
+
+*Carbs;
+%glmm(percent_kcal_carb_mean fiber_2000_kcal_mean insoluble_fiber_2000_kcal_mean soluble_fiber_2000_kcal_mean pectins_2000_avg starch_2000_avg tot_sug_2000_avg
+ tot_added_sug_2000_avg glyc_index_2000_avg, 2 );
+
+*fats;
+%glmm(percent_kcal_fat_mean pct_kcal_mufa_avg pct_kcal_pufa_avg pufa_arachidonic_undiff_2000_avg pufa_linoleic_undiff_2000_avg tot_conjug_linoleic_2000_avg  
+ pufa_ala_2000_avg pufa_epa_2000_avg pufa_dha_2000_avg  pct_kcal_sfa_avg, 3 );
+
+*vit_mineraux;
+%glmm(beta_car_eq_2000_avg vit_b12_2000_avg vit_c_2000_avg vit_d_2000_avg vit_e_2000_avg  
+calcium_2000_avg copper_2000_avg magnesium_2000_avg manganese_2000_avg potassium_2000_avg selenium_2000_avg zinc_2000_avg, 4);
+
+*misc;
+%glmm(percent_kcal_alc_mean sweetener_sum_2000_avg caffeine_2000_avg, 5);
+
+
+
+*merge results together;
+data trend_byarm;
+set trend_1 trend_2 trend_3 trend_4 trend_5;
+run;
+
+
+
+/*comparision for test multiplicity with fasle discovery rate (FDR) ------------------------------------------------------*/
+*extract the raw p-values (probt);
+data pval (rename=(probt = raw_p)); set trend_byarm; keep probt; run;
+
+*FDR test;
+proc multtest inpvalues=pval fdr;
+ods output pValues=fdr_pval(rename=(raw=probt));
+run;
+
+*merge fdr q-values to the beta and p-values;
+data trend_byarm_fdr; 
+merge trend_byarm fdr_pval;
+run;
+
+

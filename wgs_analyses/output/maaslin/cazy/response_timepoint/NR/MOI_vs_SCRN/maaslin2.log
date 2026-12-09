@@ -1,0 +1,125 @@
+2026-12-08 10:55:03.342718 INFO::Writing function arguments to log file
+2026-12-08 10:55:03.343706 DEBUG::Function arguments
+2026-12-08 10:55:03.344145 DEBUG::Output folder: output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN
+2026-12-08 10:55:03.344555 DEBUG::Min Abundance: 0.000000
+2026-12-08 10:55:03.344939 DEBUG::Min Prevalence: 0.300000
+2026-12-08 10:55:03.345235 DEBUG::Normalization: TSS
+2026-12-08 10:55:03.345531 DEBUG::Transform: LOG
+2026-12-08 10:55:03.345822 DEBUG::Analysis method: LM
+2026-12-08 10:55:03.346236 DEBUG::Max significance: 0.250000
+2026-12-08 10:55:03.34661 DEBUG::Random effects: patient
+2026-12-08 10:55:03.347002 DEBUG::Fixed effects: timepoint_sub
+2026-12-08 10:55:03.347397 DEBUG::Correction method: BH
+2026-12-08 10:55:03.347735 DEBUG::Standardize: TRUE
+2026-12-08 10:55:03.348052 DEBUG::Cores: 1
+2026-12-08 10:55:03.348376 INFO::Verifying options selected are valid
+2026-12-08 10:55:03.349039 INFO::Determining format of input files
+2026-12-08 10:55:03.349591 INFO::Input format is data samples as rows and metadata samples as rows
+2026-12-08 10:55:03.350279 DEBUG::A total of 13 samples were found in both the data and metadata
+2026-12-08 10:55:03.35054 DEBUG::Reordering data/metadata to use same sample ordering
+2026-12-08 10:55:03.351357 INFO::Formula for random effects: expr ~ (1 | patient)
+2026-12-08 10:55:03.351977 INFO::Formula for fixed effects: expr ~  timepoint_sub
+2026-12-08 10:55:03.352636 INFO::Filter data based on min abundance and min prevalence
+2026-12-08 10:55:03.353169 INFO::Total samples in data: 13
+2026-12-08 10:55:03.353699 INFO::Min samples required with min abundance for a feature not to be filtered: 3.900000
+2026-12-08 10:55:03.354794 INFO::Total filtered features: 33
+2026-12-08 10:55:03.355947 INFO::Filtered feature names from abundance and prevalence filtering: cazy_0002, cazy_0003, cazy_0004, cazy_0006, cazy_0010, cazy_0011, cazy_0012, cazy_0014, cazy_0015, cazy_0017, cazy_0032, cazy_0033, cazy_0035, cazy_0040, cazy_0043, cazy_0046, cazy_0048, cazy_0050, cazy_0054, cazy_0056, cazy_0057, cazy_0068, cazy_0069, cazy_0083, cazy_0093, cazy_0099, cazy_0104, cazy_0110, cazy_0116, cazy_0118, cazy_0127, cazy_0129, cazy_0132
+2026-12-08 10:55:03.359619 INFO::Total filtered features with variance filtering: 0
+2026-12-08 10:55:03.360848 INFO::Filtered feature names from variance filtering:
+2026-12-08 10:55:03.361794 INFO::Running selected normalization method: TSS
+2026-12-08 10:55:03.363534 INFO::Applying z-score to standardize continuous metadata
+2026-12-08 10:55:03.366607 INFO::Running selected transform method: LOG
+2026-12-08 10:55:03.368137 INFO::Running selected analysis method: LM
+2026-12-08 10:55:03.36942 INFO::Fitting model to feature number 1, cazy_0005
+2026-12-08 10:55:03.397314 INFO::Fitting model to feature number 2, cazy_0008
+2026-12-08 10:55:03.422675 INFO::Fitting model to feature number 3, cazy_0009
+2026-12-08 10:55:03.44662 INFO::Fitting model to feature number 4, cazy_0013
+2026-12-08 10:55:03.468106 INFO::Fitting model to feature number 5, cazy_0016
+2026-12-08 10:55:03.49287 INFO::Fitting model to feature number 6, cazy_0018
+2026-12-08 10:55:03.518793 INFO::Fitting model to feature number 7, cazy_0019
+2026-12-08 10:55:03.542266 INFO::Fitting model to feature number 8, cazy_0020
+2026-12-08 10:55:03.568286 INFO::Fitting model to feature number 9, cazy_0021
+2026-12-08 10:55:03.589421 INFO::Fitting model to feature number 10, cazy_0022
+2026-12-08 10:55:03.611202 INFO::Fitting model to feature number 11, cazy_0027
+2026-12-08 10:55:03.636294 INFO::Fitting model to feature number 12, cazy_0028
+2026-12-08 10:55:03.661188 INFO::Fitting model to feature number 13, cazy_0029
+2026-12-08 10:55:03.687251 INFO::Fitting model to feature number 14, cazy_0034
+2026-12-08 10:55:03.708128 INFO::Fitting model to feature number 15, cazy_0036
+2026-12-08 10:55:03.731393 INFO::Fitting model to feature number 16, cazy_0037
+2026-12-08 10:55:03.753602 INFO::Fitting model to feature number 17, cazy_0038
+2026-12-08 10:55:16.762679 INFO::Fitting model to feature number 18, cazy_0041
+2026-12-08 10:55:16.784623 INFO::Fitting model to feature number 19, cazy_0042
+2026-12-08 10:55:16.80594 INFO::Fitting model to feature number 20, cazy_0044
+2026-12-08 10:55:16.836978 INFO::Fitting model to feature number 21, cazy_0045
+2026-12-08 10:55:16.861095 INFO::Fitting model to feature number 22, cazy_0047
+2026-12-08 10:55:16.882529 INFO::Fitting model to feature number 23, cazy_0049
+2026-12-08 10:55:16.902785 INFO::Fitting model to feature number 24, cazy_0051
+2026-12-08 10:55:16.932258 INFO::Fitting model to feature number 25, cazy_0052
+2026-12-08 10:55:16.955753 INFO::Fitting model to feature number 26, cazy_0053
+2026-12-08 10:55:16.975536 INFO::Fitting model to feature number 27, cazy_0055
+2026-12-08 10:55:16.995163 INFO::Fitting model to feature number 28, cazy_0058
+2026-12-08 10:55:17.425471 INFO::Fitting model to feature number 29, cazy_0059
+2026-12-08 10:55:17.446817 INFO::Fitting model to feature number 30, cazy_0060
+2026-12-08 10:55:17.467241 INFO::Fitting model to feature number 31, cazy_0061
+2026-12-08 10:55:19.517153 INFO::Fitting model to feature number 32, cazy_0062
+2026-12-08 10:55:19.537017 INFO::Fitting model to feature number 33, cazy_0063
+2026-12-08 10:55:24.167868 INFO::Fitting model to feature number 34, cazy_0064
+2026-12-08 10:55:24.189007 INFO::Fitting model to feature number 35, cazy_0065
+2026-12-08 10:55:24.210539 INFO::Fitting model to feature number 36, cazy_0066
+2026-12-08 10:55:24.232213 INFO::Fitting model to feature number 37, cazy_0070
+2026-12-08 10:55:24.255742 INFO::Fitting model to feature number 38, cazy_0071
+2026-12-08 10:55:24.278242 INFO::Fitting model to feature number 39, cazy_0072
+2026-12-08 10:55:24.300143 INFO::Fitting model to feature number 40, cazy_0073
+2026-12-08 10:55:24.322046 INFO::Fitting model to feature number 41, cazy_0074
+2026-12-08 10:55:24.354543 INFO::Fitting model to feature number 42, cazy_0075
+2026-12-08 10:55:24.379114 INFO::Fitting model to feature number 43, cazy_0076
+2026-12-08 10:55:24.399711 INFO::Fitting model to feature number 44, cazy_0077
+2026-12-08 10:55:24.423916 INFO::Fitting model to feature number 45, cazy_0078
+2026-12-08 10:55:24.446788 INFO::Fitting model to feature number 46, cazy_0080
+2026-12-08 10:55:24.466893 INFO::Fitting model to feature number 47, cazy_0081
+2026-12-08 10:55:24.488644 INFO::Fitting model to feature number 48, cazy_0084
+2026-12-08 10:55:24.50961 INFO::Fitting model to feature number 49, cazy_0086
+2026-12-08 10:55:24.529327 INFO::Fitting model to feature number 50, cazy_0087
+2026-12-08 10:55:24.550982 INFO::Fitting model to feature number 51, cazy_0088
+2026-12-08 10:55:24.571493 INFO::Fitting model to feature number 52, cazy_0089
+2026-12-08 10:55:24.592067 INFO::Fitting model to feature number 53, cazy_0090
+2026-12-08 10:55:24.614741 INFO::Fitting model to feature number 54, cazy_0092
+2026-12-08 10:55:24.638176 INFO::Fitting model to feature number 55, cazy_0094
+2026-12-08 10:55:24.660085 INFO::Fitting model to feature number 56, cazy_0095
+2026-12-08 10:55:24.683924 INFO::Fitting model to feature number 57, cazy_0096
+2026-12-08 10:55:25.462625 INFO::Fitting model to feature number 58, cazy_0097
+2026-12-08 10:55:25.487153 INFO::Fitting model to feature number 59, cazy_0098
+2026-12-08 10:55:27.687118 INFO::Fitting model to feature number 60, cazy_0100
+2026-12-08 10:55:27.708779 INFO::Fitting model to feature number 61, cazy_0101
+2026-12-08 10:55:27.728956 INFO::Fitting model to feature number 62, cazy_0102
+2026-12-08 10:55:32.624184 INFO::Fitting model to feature number 63, cazy_0103
+2026-12-08 10:55:32.646769 INFO::Fitting model to feature number 64, cazy_0105
+2026-12-08 10:55:32.667808 INFO::Fitting model to feature number 65, cazy_0106
+2026-12-08 10:55:32.690942 INFO::Fitting model to feature number 66, cazy_0107
+2026-12-08 10:55:32.714263 INFO::Fitting model to feature number 67, cazy_0108
+2026-12-08 10:55:32.738699 INFO::Fitting model to feature number 68, cazy_0109
+2026-12-08 10:55:32.764664 INFO::Fitting model to feature number 69, cazy_0112
+2026-12-08 10:55:32.793845 INFO::Fitting model to feature number 70, cazy_0113
+2026-12-08 10:55:32.817382 INFO::Fitting model to feature number 71, cazy_0114
+2026-12-08 10:55:32.841844 INFO::Fitting model to feature number 72, cazy_0115
+2026-12-08 10:55:32.865711 INFO::Fitting model to feature number 73, cazy_0117
+2026-12-08 10:55:32.890633 INFO::Fitting model to feature number 74, cazy_0120
+2026-12-08 10:55:35.451077 INFO::Fitting model to feature number 75, cazy_0122
+2026-12-08 10:55:35.47145 INFO::Fitting model to feature number 76, cazy_0123
+2026-12-08 10:55:35.491 INFO::Fitting model to feature number 77, cazy_0128
+2026-12-08 10:55:35.511903 INFO::Fitting model to feature number 78, cazy_0134
+2026-12-08 10:55:35.533693 INFO::Fitting model to feature number 79, cazy_0135
+2026-12-08 10:55:35.552958 INFO::Fitting model to feature number 80, cazy_0136
+2026-12-08 10:55:35.573486 INFO::Fitting model to feature number 81, cazy_0138
+2026-12-08 10:55:35.592717 INFO::Fitting model to feature number 82, cazy_0140
+2026-12-08 10:55:35.612034 INFO::Fitting model to feature number 83, cazy_0143
+2026-12-08 10:55:35.63249 INFO::Fitting model to feature number 84, cazy_0144
+2026-12-08 10:55:35.657512 INFO::Counting total values for each feature
+2026-12-08 10:55:35.661137 INFO::Writing filtered data to file output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/features/filtered_data.tsv
+2026-12-08 10:55:35.663122 INFO::Writing filtered, normalized data to file output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/features/filtered_data_norm.tsv
+2026-12-08 10:55:35.664819 INFO::Writing filtered, normalized, transformed data to file output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/features/filtered_data_norm_transformed.tsv
+2026-12-08 10:55:35.666529 INFO::Writing residuals to file output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/fits/residuals.rds
+2026-12-08 10:55:35.667589 INFO::Writing fitted values to file output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/fits/fitted.rds
+2026-12-08 10:55:35.668773 INFO::Writing extracted random effects to file output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/fits/ranef.rds
+2026-12-08 10:55:35.669754 INFO::Writing all results to file (ordered by increasing q-values): output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/all_results.tsv
+2026-12-08 10:55:35.671343 INFO::Writing the significant results (those which are less than or equal to the threshold of 0.250000 ) to file (ordered by increasing q-values): output/maaslin/cazy/response_timepoint/NR/MOI_vs_SCRN/significant_results.tsv

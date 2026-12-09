@@ -1,0 +1,236 @@
+"sample","patient","arm","response","timepoint","week","days","timepoint_sub"
+"Sample_s298276","1","High fiber",NA,"SCRN",-1,-7,"SCRN"
+"Sample_s298008","1","High fiber",NA,"RI",0,2,"RI"
+"Sample_s298012","1","High fiber",NA,"W1",1,9,NA
+"Sample_s298016","1","High fiber",NA,"W2",2,15,NA
+"Sample_s298020","1","High fiber",NA,"W4",4,31,"MOI"
+"Sample_s298024","1","High fiber",NA,"W6",6,44,NA
+"Sample_s298028","1","High fiber",NA,"W8",8,58,NA
+"Sample_s298032","1","High fiber",NA,"W10",10,71,"EOI"
+"Sample_s298036","1","High fiber",NA,"FUP",21,148,NA
+"Sample_s209265","2","Control",NA,"SCRN",-4,-27,"SCRN"
+"Sample_s209317","2","Control",NA,"RI",0,3,"RI"
+"Sample_s298040","3","High fiber",NA,"SCRN",-2,-10,NA
+"Sample_s298044","3","High fiber",NA,"SCRN",-1,-5,"SCRN"
+"Sample_s298048","3","High fiber",NA,"W1",1,11,NA
+"Sample_s298052","3","High fiber",NA,"W2",2,17,NA
+"Sample_s298340","3","High fiber",NA,"W4",4,31,"MOI"
+"Sample_s298060","3","High fiber",NA,"W6",6,45,NA
+"Sample_s298348","3","High fiber",NA,"W8",8,59,NA
+"Sample_s298068","3","High fiber",NA,"W10",10,73,"EOI"
+"Sample_s298072","3","High fiber",NA,"FUP",24,172,NA
+"Sample_s298076","5","High fiber","R","SCRN",-2,-11,"SCRN"
+"Sample_s298080","5","High fiber","R","RI",0,2,"RI"
+"Sample_s298084","5","High fiber","R","W1",1,10,NA
+"Sample_s298088","5","High fiber","R","W2",2,18,NA
+"Sample_s298092","5","High fiber","R","W4",4,32,"MOI"
+"Sample_s298096","5","High fiber","R","W6",6,45,NA
+"Sample_s298100","5","High fiber","R","W7",7,51,"EOI"
+"Sample_s298104","5","High fiber","R","FUP",20,146,NA
+"Sample_s298108","6","Control",NA,"SCRN",-2,-9,"SCRN"
+"Sample_s298112","6","Control",NA,"RI",0,3,"RI"
+"Sample_s298116","6","Control",NA,"W1",1,7,NA
+"Sample_s298120","6","Control",NA,"W2",2,18,"MOI"
+"Sample_s298124","6","Control",NA,"W5",5,39,"EOI"
+"Sample_s298128","7","High fiber",NA,"SCRN",-3,-17,"SCRN"
+"Sample_s298132","7","High fiber",NA,"RI",0,3,"RI"
+"Sample_s298136","7","High fiber",NA,"W1",1,11,NA
+"Sample_s298140","7","High fiber",NA,"W2",2,19,"MOI"
+"Sample_s298252","7","High fiber",NA,"W5",5,39,"EOI"
+"Sample_s298248","8","High fiber","R","SCRN",-1,-5,"SCRN"
+"Sample_s298300","8","High fiber","R","RI",0,4,"RI"
+"Sample_s298156","8","High fiber","R","W1",1,12,NA
+"Sample_s298160","8","High fiber","R","W2",2,18,NA
+"Sample_s298164","8","High fiber","R","W3",3,27,"MOI"
+"Sample_s298168","8","High fiber","R","W6",6,44,NA
+"Sample_s298172","8","High fiber","R","W7",7,49,"EOI"
+"Sample_s298176","8","High fiber","R","FUP",19,135,NA
+"Sample_s209924","9","Control",NA,"SCRN",-2,-9,"SCRN"
+"Sample_s298308","9","Control",NA,"RI",0,3,"RI"
+"Sample_s279739","9","Control",NA,"W2",2,17,"MOI"
+"Sample_s298192","9","Control",NA,"W4",4,31,"EOI"
+"Sample_s298312","10","High fiber",NA,"W3",3,21,"MOI"
+"Sample_s279071","10","High fiber",NA,"W6",6,42,NA
+"Sample_s298204","10","High fiber",NA,"W8",8,59,"EOI"
+"Sample_s298208","10","High fiber",NA,"FUP",21,149,NA
+"Sample_s298216","11","High fiber",NA,"W1",1,11,"MOI"
+"Sample_s279740","11","High fiber",NA,"W5",5,39,"EOI"
+"Sample_s298224","12","Control","R","SCRN",-3,-16,"SCRN"
+"Sample_s298228","12","Control","R","RI",0,3,"RI"
+"Sample_s279174","13","High fiber",NA,"SCRN",-3,-15,"SCRN"
+"Sample_s279195","13","High fiber",NA,"RI",0,2,"RI"
+"Sample_s279216","13","High fiber",NA,"W1",1,13,NA
+"Sample_s279227","13","High fiber",NA,"W2",2,16,NA
+"Sample_s279245","13","High fiber",NA,"W4",4,31,NA
+"Sample_s279278","13","High fiber",NA,"W5",5,41,"MOI"
+"Sample_s279336","13","High fiber",NA,"W8",8,58,NA
+"Sample_s279396","13","High fiber",NA,"W10",10,74,"EOI"
+"Sample_s279819","13","High fiber",NA,"FUP",23,163,NA
+"Sample_s279202","14","High fiber",NA,"SCRN",-3,-17,"SCRN"
+"Sample_s279256","14","High fiber",NA,"RI",0,4,"RI"
+"Sample_s279287","14","High fiber",NA,"W1",1,11,NA
+"Sample_s279301","14","High fiber",NA,"W2",2,18,NA
+"Sample_s279320","14","High fiber",NA,"W3",3,25,"MOI"
+"Sample_s279380","14","High fiber",NA,"W7",7,51,NA
+"Sample_s279469","14","High fiber",NA,"W8",8,62,NA
+"Sample_s279539","14","High fiber",NA,"W10",10,74,"EOI"
+"Sample_s279233","15","Control",NA,"SCRN",-3,-15,"SCRN"
+"Sample_s279267","15","Control",NA,"RI",0,3,"RI"
+"Sample_s279310","15","Control",NA,"W2",2,16,NA
+"Sample_s279346","15","Control",NA,"W4",4,29,"MOI"
+"Sample_s279426","15","Control",NA,"W6",6,48,NA
+"Sample_s279484","15","Control",NA,"W8",8,58,NA
+"Sample_s279554","15","Control",NA,"W10",10,74,"EOI"
+"Sample_s279983","15","Control",NA,"FUP",23,164,NA
+"Sample_s279357","16","High fiber","NR","SCRN",-2,-11,"SCRN"
+"Sample_s279411","16","High fiber","NR","RI",0,2,"RI"
+"Sample_s279497","16","High fiber","NR","W1",1,10,NA
+"Sample_s279524","16","High fiber","NR","W2",2,17,"MOI"
+"Sample_s279578","16","High fiber","NR","W4",4,30,"EOI"
+"Sample_s279968","16","High fiber","NR","FUP",17,120,NA
+"Sample_s279450","17","High fiber","R","SCRN",-4,-22,"SCRN"
+"Sample_s279685","17","High fiber","R","W2",2,19,"EOI"
+"Sample_s279511","19","Control","NR","SCRN",-3,-19,"SCRN"
+"Sample_s279637","19","Control","NR","RI",0,4,"RI"
+"Sample_s279648","19","Control","NR","W1",1,7,"MOI"
+"Sample_s279700","19","Control","NR","W2",2,20,"EOI"
+"Sample_s279560","20","High fiber","R","SCRN",-1,-6,"SCRN"
+"Sample_s279628","20","High fiber","R","RI",0,3,"RI"
+"Sample_s279657","20","High fiber","R","W1",1,10,"EOI"
+"Sample_s279605","21","Control",NA,"SCRN",-2,-8,"SCRN"
+"Sample_s279672","21","Control",NA,"RI",0,2,"RI"
+"Sample_s279789","22","Control","NR","SCRN",-1,-6,"SCRN"
+"Sample_s279804","22","Control","NR","RI",0,2,"RI"
+"Sample_s279864","22","Control","NR","W1",1,9,"MOI"
+"Sample_s279879","22","Control","NR","W2",2,15,"EOI"
+"Sample_s307389","22","Control","NR","FUP",22,157,NA
+"Sample_s279849","23","High fiber",NA,"SCRN",-1,-2,"SCRN"
+"Sample_s279834","23","High fiber",NA,"RI",0,3,"RI"
+"Sample_s279894","23","High fiber",NA,"W1",1,10,NA
+"Sample_s279909","23","High fiber",NA,"W2",2,18,"MOI"
+"Sample_s279946","23","High fiber",NA,"W4",4,30,NA
+"Sample_s307005","23","High fiber",NA,"W6",6,45,"EOI"
+"Sample_s307024","23","High fiber",NA,"FUP",9,64,NA
+"Sample_s279931","24","Control",NA,"SCRN",-1,-3,"SCRN"
+"Sample_s279953","24","Control",NA,"RI",0,2,"RI"
+"Sample_s279990","24","Control",NA,"W1",1,10,NA
+"Sample_s307015","24","Control",NA,"W2",2,17,NA
+"Sample_s307035","24","Control",NA,"W4",4,32,"MOI"
+"Sample_s307065","24","Control",NA,"W6",6,46,NA
+"Sample_s307078","24","Control",NA,"W8",8,59,NA
+"Sample_s307121","24","Control",NA,"W10",10,74,"EOI"
+"Sample_s307459","24","Control",NA,"FUP",21,150,NA
+"Sample_s307157","27","High fiber",NA,"SCRN",-2,-11,"SCRN"
+"Sample_s307199","27","High fiber",NA,"RI",0,3,"RI"
+"Sample_s307230","27","High fiber",NA,"W1",1,12,NA
+"Sample_s307267","27","High fiber",NA,"W2",2,20,NA
+"Sample_s307305","27","High fiber",NA,"W3",3,27,NA
+"Sample_s307354","27","High fiber",NA,"W5",5,41,"MOI"
+"Sample_s307397","27","High fiber",NA,"W8",8,57,NA
+"Sample_s307479","27","High fiber",NA,"W10",10,70,"EOI"
+"Sample_s320005","27","High fiber",NA,"FUP",22,155,NA
+"Sample_s307276","28","High fiber",NA,"SCRN",-1,-5,"SCRN"
+"Sample_s307290","28","High fiber",NA,"RI",0,1,"RI"
+"Sample_s307340","28","High fiber",NA,"W1",1,11,"EOI"
+"Sample_s307474","29","High fiber","R","RI",0,0,"RI"
+"Sample_s307410","30","Control","NR","SCRN",-2,-14,"SCRN"
+"Sample_s307567","30","Control","NR","RI",0,5,"RI"
+"Sample_s307591","30","Control","NR","W1",1,9,"EOI"
+"Sample_s307529","31","High fiber","R","SCRN",-1,-6,"SCRN"
+"Sample_s307549","32","High fiber","R","SCRN",-1,-4,"SCRN"
+"Sample_s307599","32","High fiber","R","W1",1,8,NA
+"Sample_s307672","32","High fiber","R","W3",3,23,"MOI"
+"Sample_s307712","32","High fiber","R","W4",4,32,NA
+"Sample_s307839","32","High fiber","R","W7",7,52,"EOI"
+"Sample_s320204","32","High fiber","R","FUP",13,92,NA
+"Sample_s320669","32","High fiber","R","FUP",23,164,NA
+"Sample_s307649","33","High fiber","NR","SCRN",-1,-4,"SCRN"
+"Sample_s307683","33","High fiber","NR","RI",0,3,"RI"
+"Sample_s307703","33","High fiber","NR","W1",1,10,"MOI"
+"Sample_s307768","33","High fiber","NR","W2",2,17,"EOI"
+"Sample_s320234","33","High fiber","NR","FUP",10,73,NA
+"Sample_s307661","34","High fiber","R","SCRN",-2,-9,"SCRN"
+"Sample_s307727","34","High fiber","R","RI",0,5,"RI"
+"Sample_s307760","34","High fiber","R","W1",1,12,NA
+"Sample_s307822","34","High fiber","R","W2",2,19,NA
+"Sample_s307931","34","High fiber","R","W4",4,33,"MOI"
+"Sample_s320058","34","High fiber","R","W6",6,47,NA
+"Sample_s320161","34","High fiber","R","W8",8,61,NA
+"Sample_s320294","34","High fiber","R","W10",10,74,"EOI"
+"Sample_s320766","34","High fiber","R","FUP",21,152,NA
+"Sample_s307633","35","High fiber",NA,"SCRN",-2,-12,"SCRN"
+"Sample_s307694","35","High fiber",NA,"RI",0,3,"RI"
+"Sample_s307738","35","High fiber",NA,"W1",1,10,NA
+"Sample_s307803","35","High fiber",NA,"W2",2,17,NA
+"Sample_s307881","35","High fiber",NA,"W4",4,31,"MOI"
+"Sample_s320029","35","High fiber",NA,"W6",6,45,NA
+"Sample_s320132","35","High fiber",NA,"W8",8,59,NA
+"Sample_s320278","35","High fiber",NA,"W10",10,73,"EOI"
+"Sample_s320776","35","High fiber",NA,"FUP",22,156,NA
+"Sample_s307864","36","Control","NR","SCRN",-1,-6,"SCRN"
+"Sample_s307901","36","Control","NR","RI",0,1,"RI"
+"Sample_s307979","36","Control","NR","W1",1,9,NA
+"Sample_s320069","36","Control","NR","W2",2,16,NA
+"Sample_s320175","36","Control","NR","W4",4,31,"MOI"
+"Sample_s320410","36","Control","NR","W8",8,62,NA
+"Sample_s320509","36","Control","NR","W10",10,74,"EOI"
+"Sample_s320857","36","Control","NR","FUP",21,150,NA
+"Sample_s307915","38","High fiber","R","SCRN",-1,-4,"SCRN"
+"Sample_s320016","38","High fiber","R","W1",1,7,NA
+"Sample_s320088","38","High fiber","R","W1",1,10,NA
+"Sample_s320121","38","High fiber","R","W2",2,16,"MOI"
+"Sample_s320262","38","High fiber","R","W4",4,30,NA
+"Sample_s320325","38","High fiber","R","W6",6,43,"EOI"
+"Sample_s307962","39","High fiber",NA,"SCRN",-2,-10,"SCRN"
+"Sample_s320149","40","High fiber","R","SCRN",-2,-8,"SCRN"
+"Sample_s320223","40","High fiber","R","RI",0,2,"RI"
+"Sample_s320387","40","High fiber","R","W2",2,19,NA
+"Sample_s320392","40","High fiber","R","W3",3,21,"MOI"
+"Sample_s320458","40","High fiber","R","W5",5,35,NA
+"Sample_s320534","40","High fiber","R","W6",6,46,"EOI"
+"Sample_s336002","40","High fiber","R","FUP",21,153,NA
+"Sample_s307811","41","Control",NA,"SCRN",-7,-48,"SCRN"
+"Sample_s320190","41","Control",NA,"RI",0,1,"RI"
+"Sample_s320347","41","Control",NA,"FUP",3,22,NA
+"Sample_s320101","42","Control","NR","SCRN",-2,-12,"SCRN"
+"Sample_s320247","43","High fiber",NA,"SCRN",-2,-12,"SCRN"
+"Sample_s320371","43","High fiber",NA,"W1",1,7,NA
+"Sample_s320419","43","High fiber",NA,"W1",1,13,NA
+"Sample_s320445","43","High fiber",NA,"W2",2,20,NA
+"Sample_s320546","43","High fiber",NA,"W4",4,34,NA
+"Sample_s320591","43","High fiber",NA,"W5",5,41,"MOI"
+"Sample_s320664","43","High fiber",NA,"W8",8,57,NA
+"Sample_s320732","43","High fiber",NA,"W10",10,71,"EOI"
+"Sample_s320284","44","Control","R","SCRN",-1,-4,"SCRN"
+"Sample_s320336","44","Control","R","RI",0,3,"RI"
+"Sample_s320311","45","High fiber","NR","SCRN",-1,-6,"SCRN"
+"Sample_s320364","45","High fiber","NR","RI",0,1,"RI"
+"Sample_s320469","45","High fiber","NR","W2",2,15,NA
+"Sample_s320578","45","High fiber","NR","W4",4,30,"MOI"
+"Sample_s320607","45","High fiber","NR","W6",6,44,NA
+"Sample_s320681","45","High fiber","NR","W8",8,57,"EOI"
+"Sample_s320432","46","High fiber",NA,"SCRN",-1,-4,"SCRN"
+"Sample_s320491","46","High fiber",NA,"RI",0,3,"RI"
+"Sample_s320517","46","High fiber",NA,"W1",1,8,NA
+"Sample_s320567","46","High fiber",NA,"W2",2,15,NA
+"Sample_s320618","46","High fiber",NA,"W4",4,31,"MOI"
+"Sample_s320714","46","High fiber",NA,"W6",6,45,NA
+"Sample_s320802","46","High fiber",NA,"W9",9,66,NA
+"Sample_s320837","46","High fiber",NA,"W10",10,73,"EOI"
+"Sample_s320637","47","Control",NA,"SCRN",-2,-9,"SCRN"
+"Sample_s320697","47","Control",NA,"RI",0,0,"RI"
+"Sample_s320723","47","Control",NA,"W1",1,9,NA
+"Sample_s320791","47","Control",NA,"W3",3,21,NA
+"Sample_s320813","47","Control",NA,"W4",4,30,"MOI"
+"Sample_s320890","47","Control",NA,"W6",6,47,NA
+"Sample_s320933","47","Control",NA,"W8",8,59,"EOI"
+"Sample_s320984","47","Control",NA,"FUP",10,76,NA
+"Sample_s336202","47","Control",NA,"FUP",21,147,NA
+"Sample_s320918","49","High fiber",NA,"SCRN",-2,-12,"SCRN"
+"Sample_s320957","49","High fiber",NA,"RI",0,6,"RI"
+"Sample_s336023","49","High fiber",NA,"W2",2,15,NA
+"Sample_s336038","49","High fiber",NA,"W3",3,21,NA
+"Sample_s336081","49","High fiber",NA,"W4",4,30,"MOI"
+"Sample_s336110","49","High fiber",NA,"W6",6,44,NA
+"Sample_s336165","49","High fiber",NA,"W8",8,58,NA
+"Sample_s336191","49","High fiber",NA,"W10",10,72,"EOI"
