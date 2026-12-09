@@ -7,6 +7,8 @@ library(glmmTMB)
 library(emmeans)
 library(car)
 
+arm_pal <- c("Control" = '#a3c14a',
+             "High fiber" = '#2c5e2e')
 # Paths ----
 data_file_serum <- "data/serum_metabolomics_data.xlsx"
 fig_dir_serum   <- "output/figures/metabolomics/ratios/serum"
@@ -18,8 +20,7 @@ dir.create(tab_dir_serum, recursive = TRUE, showWarnings = FALSE)
 meta_cols <- c("sample_id", "patient", "arm", "response", "timepoint", "week", "timepoint_sub")
 tp_levels <- c("SCRN", "RI", "MOI", "EOI")
 
-# arm_pal must be a named vector: c("Control" = "<color>", "High fiber" = "<color>")
-stopifnot(exists("arm_pal"), all(c("Control", "High fiber") %in% names(arm_pal)))
+
 
 # lower-case full name or acronym -> acronym (so either naming in the sheet works)
 ba_map <- c("deoxycholic acid" = "DCA", "dca" = "DCA",
@@ -166,10 +167,10 @@ dca_ca_plot_serum <- ggplot(emm_serum, aes(timepoint_sub, response, color = arm,
 dca_ca_plot_serum
 
 # Save ----
-graphics.off()
-ggsave(file.path(fig_dir_serum, "dca_ca_serum_plot.pdf"),
-       dca_ca_plot_serum, height = 4.5, width = 10)
-
-write_csv(contrasts_serum, file.path(tab_dir_serum, "dca_ca_serum_contrasts.csv"))
-write_csv(anova_serum,     file.path(tab_dir_serum, "dca_ca_serum_anova.csv"))
-write_csv(emm_serum,       file.path(tab_dir_serum, "dca_ca_serum_emmeans.csv"))
+# graphics.off()
+# ggsave(file.path(fig_dir_serum, "dca_ca_serum_plot.pdf"),
+#        dca_ca_plot_serum, height = 4.5, width = 10)
+# 
+# write_csv(contrasts_serum, file.path(tab_dir_serum, "dca_ca_serum_contrasts.csv"))
+# write_csv(anova_serum,     file.path(tab_dir_serum, "dca_ca_serum_anova.csv"))
+# write_csv(emm_serum,       file.path(tab_dir_serum, "dca_ca_serum_emmeans.csv"))

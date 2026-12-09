@@ -11,7 +11,7 @@ metadata <- physeq %>%
   data.frame()
 
 # Load cazy file as data frame
-cazy_df <- read.csv("data/cazy_matrix.csv") %>%
+cazy_df <- read.csv("data/cazy_matrix.csv.gz") %>%
   drop_na(cazy) %>%
   group_by(cazy, cazy_desc) %>%
   summarise(across(starts_with("Sample"), sum, na.rm = T), .groups = "drop") %>%

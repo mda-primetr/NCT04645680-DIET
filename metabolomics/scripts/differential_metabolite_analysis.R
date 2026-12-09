@@ -5,10 +5,7 @@ library(tibble)
 library(writexl)
 
 # Functions ----
-# limma comparison of two groups (lv[2] vs lv[1], lv[1] is the reference) on a samples x metabolites
-# log2 matrix. paired = TRUE adds patient as a blocking factor and keeps only patients with a sample
-# in both groups. Returns NULL if a group has fewer than min_n samples.
-# The samples used are stored in attr(result, "ids").
+
 da_two_group <- function(log_mat, raw_mat, meta, ids, var, lv, paired = FALSE,
                          trend = TRUE, min_n = 3) {
   ids <- intersect(ids, rownames(meta))
@@ -55,7 +52,7 @@ tp_levels    <- c("SCRN", "RI", "MOI", "EOI")
 arm_levels   <- c("Control", "High fiber")
 min_obs_frac <- 0.5            # keep metabolites observed in at least this fraction of samples
 trend        <- TRUE
-table_root   <- "output/tables/metabolomics/global"
+table_root   <- "output/tables/global"
 dir.create(table_root, recursive = TRUE, showWarnings = FALSE)
 
 # Runs one comparison and returns its results with a comparison column, or NULL if skipped ----
