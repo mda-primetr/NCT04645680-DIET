@@ -142,6 +142,9 @@ stool_pcoa_traj_plot_permanova <- ggarrange(stool_pcoa_traj_plot,
 
 stool_pcoa_traj_plot_permanova
 
+writeLines(capture.output(sessionInfo()), "output/session_info/stool_pcoa_sessionInfo.txt")
+
+# Uncomment to save plot
 # ggsave("output/figures/metabolomics/stool_pcoa_traj_plot.pdf",
 #        stool_pcoa_traj_plot_permanova,
 #        dpi = 400,

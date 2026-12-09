@@ -141,6 +141,9 @@ serum_pcoa_traj_plot_permanova <- ggarrange(serum_pcoa_traj_plot,
 
 serum_pcoa_traj_plot_permanova
 
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/serum_pcoa_sessionInfo.txt")
+# Uncomment to save plot
 # ggsave("output/figures/metabolomics/serum_pcoa_traj_plot.pdf",
 #        serum_pcoa_traj_plot_permanova,
 #        dpi = 400,

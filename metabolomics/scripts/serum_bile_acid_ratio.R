@@ -166,7 +166,10 @@ dca_ca_plot_serum <- ggplot(emm_serum, aes(timepoint_sub, response, color = arm,
 
 dca_ca_plot_serum
 
-# Save ----
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/ba_ratio_sessionInfo.txt")
+
+# Save results ----
 # graphics.off()
 # ggsave(file.path(fig_dir_serum, "dca_ca_serum_plot.pdf"),
 #        dca_ca_plot_serum, height = 4.5, width = 10)

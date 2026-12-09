@@ -141,3 +141,7 @@ for (matrix_type in c("serum", "stool")) {
   writexl::write_xlsx(all_res, out_file)
   cat("written:", out_file, "\n")
 }
+
+
+# Save session info
+writeLines(capture.output(sessionInfo()), "output/session_info/differential_metabolite_sessionInfo.txt")
