@@ -33,5 +33,5 @@ loaded via a namespace (and not attached):
 [41] hms_1.1.4           rstatix_0.7.3       Formula_1.2-5       glue_1.8.0          nloptr_2.2.1       
 [46] codetools_0.2-20    cowplot_1.2.0       stringi_1.8.7       gtable_0.3.6        lme4_1.1-38        
 [51] pillar_1.11.1       R6_2.6.1            TMB_1.9.18          Rdpack_2.6.4        lattice_0.22-7     
-[56] rbibutils_2.4       backports_1.5.0     broom_1.0.10        Rcpp_1.1.0          coda_0.19-4.1      
-[61] gridExtra_2.3       nlme_3.1-168        mgcv_1.9-3          zoo_1.8-14          pkgconfig_2.0.3    
+[56] rbibutils_2.4       backports_1.5.0     broom_1.0.10        Rcpp_1.1.0          gridExtra_2.3      
+[61] coda_0.19-4.1       nlme_3.1-168        mgcv_1.9-3          zoo_1.8-14          pkgconfig_2.0.3    
