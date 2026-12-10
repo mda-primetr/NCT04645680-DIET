@@ -43,6 +43,17 @@ alpha_anova_tp
 alpha_emm_tp <- emmeans(alpha_lm_tp, ~ arm * timepoint_sub) %>%
   data.frame()
 
+# Extract pairwise comparisons between SCRN and EOI within each arm
+
+  alpha_pairs_tp <- emmeans(alpha_lm_tp, ~ timepoint_sub | arm,
+                            at = list(timepoint_sub = c("SCRN", "EOI"))) %>%
+  pairs(reverse = TRUE) %>%                      
+  summary(by = NULL, adjust = "fdr") %>%       
+  data.frame() %>%
+  mutate(across(c(estimate, SE, df, t.ratio), ~ round(.x, 2)),
+         p_label = ifelse(p.value < 0.0001, "<0.0001", round(p.value, 4)))
+
+alpha_pairs_tp
 # Numeric x positions with a small offset by arm so the arms don't overlap
 # (same offset used for points, patient lines, and means)
 offset <- setNames(c(-0.12, 0.12), arm_levels)
