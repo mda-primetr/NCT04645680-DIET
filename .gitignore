@@ -4,3 +4,6 @@
 .Rproj.user/
 .RDataTmp
 .Rproj.user
+
+# CAZyme analysis (kept locally only)
+*cazy*
