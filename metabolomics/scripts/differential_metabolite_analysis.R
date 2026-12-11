@@ -110,7 +110,7 @@ for (matrix_type in c("serum", "stool")) {
   imp_log <- log2(imp_mat)
   cat("metabolites kept:", ncol(imp_log), "of", length(met_markers), "\n")
   
-  # Tie check: many samples at a metabolite's minimum suggests vendor imputation ----
+  # Tie check ----
   at_min <- apply(imp_mat, 2, function(x) sum(x == min(x)))
   tie_frac <- at_min / nrow(imp_mat)
   cat("metabolites with > 50% of samples at the minimum:", sum(tie_frac > 0.5), "\n")
@@ -119,13 +119,13 @@ for (matrix_type in c("serum", "stool")) {
   res_list <- list()
   
   # Effect of arm ----
-  # 1. High fiber vs Control at each timepoint
+  #  High fiber vs Control at each timepoint
   for (tp in tp_levels) {
     ids <- rownames(md_met)[which(md_met$timepoint_sub == tp)]
     cmp <- paste0("arm_", tp)
     res_list[[cmp]] <- run_comparison(imp_log, raw_mat, md_met, ids, "arm", arm_levels, FALSE, cmp)
   }
-  # 2. Paired timepoint comparisons within each arm
+  #  Paired timepoint comparisons within each arm
   for (a in arm_levels) {
     a_dir <- gsub(" ", "_", a)
     for (p in pairs) {
