@@ -94,9 +94,8 @@ Run `create_phyloseq.R` first to build the phyloseq objects. The processed objec
 | `taxa_guilds_composition.R` | Composition of functional guilds (`taxa_guilds.csv`) |
 | `toposcore.R` | Toposcore signature classification (`Toposcore_species.xlsx`) |
 | `differetial_abundance.R` | ANCOM-BC2 (arm at EOI) and MaAsLin2 (SCRN vs EOI within each arm) |
-| `differential_abundance_cazyme.R` | MaAsLin2 on CAZyme families by arm and by response across timepoints |
 
-Data not included: the CAZyme count matrix (`data/cazy_matrix.csv.gz`) is too large for this repository, so `differential_abundance_cazyme.R` cannot be run from scratch without it. Cached MaAsLin2 results are in `output/maaslin/cazy/`.
+
 
 ## Software
 
