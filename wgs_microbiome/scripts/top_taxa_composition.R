@@ -2,7 +2,7 @@ library(phyloseq)
 library(dplyr)
 library(microViz)
 
-
+# Load unrarefied phyloseq object 
 physeq <- readRDS("data/phyloseq_unrarefied.rds") 
 
 # Extract metadata
