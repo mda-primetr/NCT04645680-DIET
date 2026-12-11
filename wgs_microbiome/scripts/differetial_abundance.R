@@ -8,7 +8,7 @@ library(Maaslin2)
 library(ANCOMBC)
 
 # Load unrarefied phyloseq object, glommed to species ----
-# (MaAsLin2 and ANCOM-BC2 both expect raw/unrarefied counts)
+
 physeq_unrare <- readRDS("data/phyloseq_unrarefied.rds") %>%
   tax_glom(taxrank = "species")
 
