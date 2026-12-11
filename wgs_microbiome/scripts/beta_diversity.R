@@ -37,9 +37,7 @@ arm_summary_sub <- metadata_sub[, c("patient", "arm")] %>%
   distinct()
 
 
-# ---------------------------------------------------------------------------
-# Panel b: PCoA trajectory, SCRN -> RI -> MOI -> EOI, faceted by arm
-# ---------------------------------------------------------------------------
+# PCOA showing time trajectories ----
 
 pcoa_sub <- ape::pcoa(dist_sub)
 
@@ -50,7 +48,7 @@ pcoa_df <- data.frame(sample = row.names(pcoa_sub$vectors),
   mutate(timepoint_sub = factor(timepoint_sub, levels = c("SCRN", "RI", "MOI", "EOI"))) %>%
   arrange(patient, timepoint_sub)
 
-# PERMANOVA (no week) ----
+# PERMANOVA ----
 
 # adonis2 matches metadata to the distance matrix by row position, not by name,
 # so align the metadata to the order of dist_sub (pcoa_df is re-sorted for plotting)
@@ -128,6 +126,8 @@ pcoa_traj_plot_anova <- ggarrange(pcoa_traj_plot,
                                   heights = c(3, 1))
 pcoa_traj_plot_anova
 
+# Uncomment to save
+
 # ggsave("output/figures/taxa/beta_diversity/pcoa_traj_plot.pdf",
 #        pcoa_traj_plot_anova,
 #        dpi = 400,
@@ -135,10 +135,8 @@ pcoa_traj_plot_anova
 #        width = 7.6)
 
 
-# Figure 2c ----
 
-
-# Per-patient distance from each patient's own SCRN sample
+# Per-patient distance from each patient's own SCRN sample ----
 calc_dist_from_scrn_sub <- function(dist_mat, metadata) {
   dist_subset <- data.frame()
   
@@ -273,9 +271,7 @@ dist_plot_scrn_sub
 
 
 
-# ---------------------------------------------------------------------------
-# Panel a: PCoA at SCRN, ellipses by arm
-# ---------------------------------------------------------------------------
+# PCOA at SCRN----
 
 # Load the rarefied version that includes all SCRN samples before patient filtering
 physeq_scrn <- readRDS("data/phyloseq_rarefied_unfiltered.rds") %>%
@@ -340,8 +336,6 @@ pcoa_scrn_plot_anova
 #        pcoa_scrn_plot_anova,
 #        height = 6.3,
 #        width = 6.3)
-
-
 
 
 # Save session info
