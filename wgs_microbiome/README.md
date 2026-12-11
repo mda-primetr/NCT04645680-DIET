@@ -22,7 +22,6 @@ wgs_microbiome/
 ├── scripts/
 └── output/
     ├── maaslin/          MaAsLin2 results (species and CAZyme)
-    ├── cazy/             CAZyme differential abundance result tables
     ├── ancombc2/         ANCOM-BC2 results (RDS)
     └── session_info/     sessionInfo() written by each script
 ```
@@ -38,7 +37,6 @@ wgs_microbiome/
 | `immunotherapy_bacteria_of_interest.csv` | Immunotherapy-associated taxa (ICB-associated guild) |
 | `Toposcore_species.xlsx` | Species in the toposcore signatures (`sig1`, `sig2`) |
 
-Not included: the CAZyme count matrix (`data/cazy_matrix.csv.gz`) is too large for this repository. `differential_abundance_cazyme.R` needs it to run from scratch. Cached MaAsLin2 results are in `output/maaslin/cazy/`.
 
 ### Phyloseq objects
 
@@ -64,7 +62,6 @@ The processed objects are included, so `create_phyloseq.R` only needs to be re-r
 | `taxa_guilds_composition.R` | unrarefied | Average composition of functional guilds, including ICB-associated taxa |
 | `toposcore.R` | unrarefied | Toposcore signature classification (sig1 / sig2) per sample and proportions by arm and timepoint |
 | `differetial_abundance.R` | unrarefied, glommed to species | ANCOM-BC2 for arm at end of intervention; MaAsLin2 (negative binomial, TMM) for screening vs end of intervention within each arm |
-| `differential_abundance_cazyme.R` | unrarefied, CAZyme matrix | MaAsLin2 on CAZyme families by arm and by response, at each timepoint and across timepoint pairs within groups |
 
 Run `create_phyloseq.R` first if you need to rebuild the objects. The other scripts are independent.
 
@@ -73,7 +70,6 @@ Run `create_phyloseq.R` first if you need to rebuild the objects. The other scri
 - **Beta diversity:** PERMANOVA of `arm * timepoint_sub` uses within-patient permutations for the timepoint terms and whole-patient permutations of arm labels for arm. The metadata is aligned to the distance matrix before testing. The screening-only PERMANOVA tests arm without strata.
 - **Toposcore:** `(n_sig2 / N_sig2 - n_sig1 / N_sig1 + 1) / 2`, where n is the number of signature species detected in a sample and N is the number in the published signature. Gray-zone samples are resolved using Akkermansia muciniphila relative abundance.
 - **MaAsLin2 (species):** patient as random effect, separate prevalence and abundance cutoffs for each arm comparison, and results annotated with taxonomy. Volcano plots mark nominal p < 0.05.
-- **MaAsLin2 (CAZyme):** linear model on TSS-normalized, log-transformed counts, prevalence cutoff 0.3. Between-group comparisons at each timepoint have no random effect; timepoint comparisons within a group include patient as a random effect. Q-values are recomputed with Benjamini-Hochberg. Set `rerun_maaslin <- TRUE` to refit instead of reading cached results.
 
 ## Software
 
