@@ -28,6 +28,7 @@ guilds_df <- bind_rows(guilds_df, icb_df) %>%
   distinct()
 
 
+# Wrangle and transform 
 guilds_abun_df <- abun_df %>%
   filter(!is.na(timepoint_sub)) %>%
   mutate(timepoint_sub = factor(timepoint_sub,

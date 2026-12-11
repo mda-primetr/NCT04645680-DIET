@@ -17,7 +17,7 @@ arm_pal <- c("Control" = '#a3c14a',
 timepoint_sub_shapes <- c("SCRN" = 16, "RI" = 17, "MOI" = 18, "EOI" = 15)
 
 
-# Shared data: subset to SCRN, RI, MOI, EOI ----
+# Subset to SCRN, RI, MOI, EOI ----
 physeq_sub <- readRDS("data/phyloseq_rarefied.rds") %>%
   ps_filter(timepoint_sub %in% c("SCRN", "RI", "MOI", "EOI"))
 
@@ -37,7 +37,7 @@ arm_summary_sub <- metadata_sub[, c("patient", "arm")] %>%
   distinct()
 
 
-# PCOA showing time trajectories ----
+# Conduct PCOA showing time trajectories ----
 
 pcoa_sub <- ape::pcoa(dist_sub)
 
@@ -50,8 +50,6 @@ pcoa_df <- data.frame(sample = row.names(pcoa_sub$vectors),
 
 # PERMANOVA ----
 
-# adonis2 matches metadata to the distance matrix by row position, not by name,
-# so align the metadata to the order of dist_sub (pcoa_df is re-sorted for plotting)
 adonis_meta <- pcoa_df[match(labels(dist_sub), pcoa_df$sample), ]
 stopifnot(all(labels(dist_sub) == adonis_meta$sample))
 
@@ -137,6 +135,7 @@ pcoa_traj_plot_anova
 
 
 # Per-patient distance from each patient's own SCRN sample ----
+# Function for subsetting the distances
 calc_dist_from_scrn_sub <- function(dist_mat, metadata) {
   dist_subset <- data.frame()
   
@@ -169,6 +168,7 @@ calc_dist_from_scrn_sub <- function(dist_mat, metadata) {
   dist_subset
 }
 
+# Run distance calculation function 
 dist_df_scrn_sub <- calc_dist_from_scrn_sub(dist_sub_mat, metadata_sub) %>%
   left_join(arm_summary_sub, by = "patient") %>%
   mutate(patient = as.factor(patient),
@@ -206,6 +206,7 @@ run_scrn_sub_model <- function(df) {
 }
 
 results_scrn_sub <- run_scrn_sub_model(dist_df_scrn_sub)
+
 results_scrn_sub$anova
 
 # Plot
@@ -277,19 +278,22 @@ dist_plot_scrn_sub
 physeq_scrn <- readRDS("data/phyloseq_rarefied_unfiltered.rds") %>%
   ps_filter(timepoint == "SCRN")
 
-
+# Extract metadata
 metadata_scrn <- physeq_scrn %>%
   sample_data() %>%
   data.frame()
 
+# Create distance object
 dist_scrn <- physeq_scrn %>%
   otu_table() %>%
   as.matrix() %>%
   t() %>%
   vegan::vegdist(method = "bray")
 
+# Conduct pcoa
 pcoa_scrn <- ape::pcoa(dist_scrn)
 
+# Convert desired outputs of pcoa to data frame for plotting
 pcoa_df_scrn <- data.frame(sample = row.names(pcoa_scrn$vectors),
                            axis_1 = pcoa_scrn$vectors[, 1],
                            axis_2 = pcoa_scrn$vectors[, 2]) %>%
@@ -306,6 +310,7 @@ adonis_out_scrn <- vegan::adonis2(
   permutations = 999
 )
 
+# Convert adonis output to data frame and round values
 adonis_df_scrn <- adonis_out_scrn %>%
   data.frame() %>%
   mutate_all(~ round(., 3))
