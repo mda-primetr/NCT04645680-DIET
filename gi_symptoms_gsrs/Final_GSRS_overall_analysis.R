@@ -293,7 +293,8 @@ p_all <- ggplot(boot_results, aes(x = Time, y = Mean_Score, color = Group, group
   ) +
   theme(
     axis.text.x = element_text(angle = 45, hjust = 1)
-  )
+  ) +
+  ylim(0, 18)
 
 # no-Baseline/no-EOI plot.
 boot_results_nb <- combined_summary_long %>%

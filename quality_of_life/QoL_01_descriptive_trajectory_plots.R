@@ -242,14 +242,9 @@ p_comb_fun <- plot_combined(
 print(p_comb_fun)
 #save_plot_png_pdf(p_comb_fun, "combined_functional_trajectories")
 
+
+
 # ── 7. Descriptive QOL summary-score plot ────────────────────────────────────
-#
-# This block is preserved from the supplied script. Note that unlike the
-# functional/symptom plots above, this summary-score plot computes the Diet × week
-# mean directly from df_plot rather than first averaging within subject-week.
-# This does not matter if there is at most one row per subject-week; otherwise it
-# can give repeated records extra weight. It is intentionally left unchanged to
-# preserve the submitted plot and numerical summaries.
 
 df_plot <- df %>%
   filter(week_number %in% 0:11) %>%
@@ -260,7 +255,8 @@ df_plot <- df %>%
       TRUE             ~ NA_character_
     ),
     Diet       = factor(Diet, levels = c("Control", "Fiber")),
-    acc_number = as.factor(acc_number)
+    acc_number = as.factor(acc_number),
+    week_f     = factor(week_number)            # discrete time
   ) %>%
   filter(!is.na(Diet), !is.na(qol_sum_score))
 
@@ -273,9 +269,13 @@ df_mean <- df_plot %>%
     .groups = "drop"
   )
 
-# write.csv(df_mean,
-#           file.path(table_dir, "qol_summary_score_descriptive_summary.csv"),
-#           row.names = FALSE)
+# Discrete-time model: random intercept per patient, full Type III table
+fit_f <- lmer(qol_sum_score ~ Diet * week_f + (1 | acc_number),
+              data = df_plot, REML = TRUE)
+a_f <- anova(fit_f, type = 3, ddf = "Satterthwaite")
+print(a_f)
+
+p_int <- a_f["Diet:week_f", "Pr(>F)"]
 
 p_sum_score <- ggplot(df_mean, aes(x = week_number, y = mean,
                                    colour = Diet, fill = Diet)) +
@@ -286,13 +286,16 @@ p_sum_score <- ggplot(df_mean, aes(x = week_number, y = mean,
   scale_color_manual(values = custom_colors) +
   scale_fill_manual(values = custom_colors) +
   scale_x_continuous(breaks = 0:11,
-                     labels = function(x) ifelse(x == 0, "BL", paste0("W", x))) +
+                     labels = c("SC", "RI", paste0("W", 1:10))) +
   labs(x = "Week", y = "QOL Summary Score",
        title = "QOL Summary Score by Diet (mean ± SE)") +
-  theme_bw()
+  theme_bw() +
+  annotate("text", x = -Inf, y = -Inf, hjust = -0.2, vjust = -1,
+           label = sprintf("Diet × week interaction p = %.3f", p_int)) +
+  ylim(0, 100)
 
 print(p_sum_score)
-# save_plot_png_pdf(p_sum_score, "qol_summary_score_mean_se", width = 8, height = 6)
+save_plot_png_pdf(p_sum_score, "qol_summary_score_mean_se", width = 8, height = 6)
 
 # ── 8. Reproducibility record ────────────────────────────────────────────────
 
