@@ -1,3 +1,0 @@
-"Measure","test_description","control_events","control_total","fiber_events","fiber_total","p_value","p_label","odds_ratio","conf_low","conf_high","Measure_label"
-"AnyGrade","Control vs Fiber within AE grade",14,15,20,28,0.128639192376243,"p = 0.129",5.41994737363737,0.606503973112809,265.545056908418,"Any Grade"
-"G34","Control vs Fiber within AE grade",7,15,9,28,0.509136914102797,"p = 0.509",1.8201805914788,0.417913785800542,8.02208714679325,"Grade 3-4"

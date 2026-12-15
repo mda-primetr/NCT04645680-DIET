@@ -416,6 +416,38 @@ survival_results <- list(
   PFS_unresectable = results_PFS
 )
 
+extract_pvals <- function(res, name) {
+  data.frame(
+    Analysis  = name,
+    LogRank_p = round(res$logrank_p, 3),
+    Firth_HR  = round(exp(res$cox_firth$coefficients), 3),
+    Firth_LCI = round(res$cox_firth$ci.lower, 3),
+    Firth_UCI = round(res$cox_firth$ci.upper, 3),
+    Firth_p   = round(res$cox_firth$prob, 3),
+    row.names = NULL
+  )
+}
+
+pval_summary <- rbind(
+  extract_pvals(results_PFS, "PFS: Unresectable"),
+  extract_pvals(results_EFS, "EFS: Neoadjuvant"),
+  extract_pvals(results_RFS, "RFS: Adjuvant"),
+  extract_pvals(results_all, "All cohorts")
+)
+print(pval_summary)
+
+
+################################################################################
+# 12. Save session info
+################################################################################
+
+output_dir <- "output"
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
+
+writeLines(
+  capture.output(sessionInfo()),
+  file.path(output_dir, "survival_analysis_session_info.txt")
+)
 ################################################################################
 # End of script
 ################################################################################
