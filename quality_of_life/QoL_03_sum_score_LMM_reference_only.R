@@ -147,23 +147,23 @@ emt_pairs <- pairs(emt, adjust = "none")
 emt_pairs_summary <- summary(emt_pairs)
 print(emt_pairs_summary)
 
-# Save model tables.
-write.csv(as.data.frame(type3_anova),
-          file.path(table_dir, "qol_sum_score_type3_anova.csv"))
-write.csv(as.data.frame(lrt_interaction),
-          file.path(table_dir, "qol_sum_score_interaction_lrt.csv"))
-write.csv(as.data.frame(emm_summary),
-          file.path(table_dir, "qol_sum_score_emmeans_by_week.csv"),
-          row.names = FALSE)
-write.csv(as.data.frame(emm_pairs_summary),
-          file.path(table_dir, "qol_sum_score_weekly_diet_contrasts.csv"),
-          row.names = FALSE)
-write.csv(as.data.frame(emt_summary),
-          file.path(table_dir, "qol_sum_score_slopes_by_diet.csv"),
-          row.names = FALSE)
-write.csv(as.data.frame(emt_pairs_summary),
-          file.path(table_dir, "qol_sum_score_slope_contrast.csv"),
-          row.names = FALSE)
+# # Save model tables.
+# write.csv(as.data.frame(type3_anova),
+#           file.path(table_dir, "qol_sum_score_type3_anova.csv"))
+# write.csv(as.data.frame(lrt_interaction),
+#           file.path(table_dir, "qol_sum_score_interaction_lrt.csv"))
+# write.csv(as.data.frame(emm_summary),
+#           file.path(table_dir, "qol_sum_score_emmeans_by_week.csv"),
+#           row.names = FALSE)
+# write.csv(as.data.frame(emm_pairs_summary),
+#           file.path(table_dir, "qol_sum_score_weekly_diet_contrasts.csv"),
+#           row.names = FALSE)
+# write.csv(as.data.frame(emt_summary),
+#           file.path(table_dir, "qol_sum_score_slopes_by_diet.csv"),
+#           row.names = FALSE)
+# write.csv(as.data.frame(emt_pairs_summary),
+#           file.path(table_dir, "qol_sum_score_slope_contrast.csv"),
+#           row.names = FALSE)
 
 # ── 10. Plot: predicted trajectories + raw data ──────────────────────────────
 #
@@ -199,10 +199,10 @@ p <- ggplot(plot_df, aes(x = week_number, y = emmean, colour = Diet, fill = Diet
 
 print(p)
 
-ggsave(file.path(plot_dir, "qol_sum_score_lmm_traj.png"),
-       p, width = 10, height = 7, units = "in", dpi = 300)
-ggsave(file.path(plot_dir, "qol_sum_score_lmm_traj.pdf"),
-       p, width = 10, height = 7, units = "in")
+# ggsave(file.path(plot_dir, "qol_sum_score_lmm_traj.png"),
+#        p, width = 10, height = 7, units = "in", dpi = 300)
+# ggsave(file.path(plot_dir, "qol_sum_score_lmm_traj.pdf"),
+#        p, width = 10, height = 7, units = "in")
 
 # ── 11. Diagnostics ──────────────────────────────────────────────────────────
 
@@ -215,10 +215,10 @@ p_d1 <- ggplot(data.frame(fitted = fitted(fit), resid = residuals(fit)),
   theme_bw()
 print(p_d1)
 
-ggsave(file.path(plot_dir, "qol_sum_score_resid_fitted.png"),
-       p_d1, width = 8, height = 6, units = "in", dpi = 300)
-ggsave(file.path(plot_dir, "qol_sum_score_resid_fitted.pdf"),
-       p_d1, width = 8, height = 6, units = "in")
+# ggsave(file.path(plot_dir, "qol_sum_score_resid_fitted.png"),
+#        p_d1, width = 8, height = 6, units = "in", dpi = 300)
+# ggsave(file.path(plot_dir, "qol_sum_score_resid_fitted.pdf"),
+#        p_d1, width = 8, height = 6, units = "in")
 
 p_d2 <- ggplot(data.frame(r = residuals(fit)), aes(sample = r)) +
   stat_qq(alpha = 0.4) +
@@ -227,10 +227,10 @@ p_d2 <- ggplot(data.frame(r = residuals(fit)), aes(sample = r)) +
   theme_bw()
 print(p_d2)
 
-ggsave(file.path(plot_dir, "qol_sum_score_qq_residuals.png"),
-       p_d2, width = 8, height = 6, units = "in", dpi = 300)
-ggsave(file.path(plot_dir, "qol_sum_score_qq_residuals.pdf"),
-       p_d2, width = 8, height = 6, units = "in")
+# ggsave(file.path(plot_dir, "qol_sum_score_qq_residuals.png"),
+#        p_d2, width = 8, height = 6, units = "in", dpi = 300)
+# ggsave(file.path(plot_dir, "qol_sum_score_qq_residuals.pdf"),
+#        p_d2, width = 8, height = 6, units = "in")
 
 p_d3 <- ggplot(data.frame(intercept = ranef(fit)$acc_number[, 1]),
                aes(sample = intercept)) +
@@ -240,10 +240,10 @@ p_d3 <- ggplot(data.frame(intercept = ranef(fit)$acc_number[, 1]),
   theme_bw()
 print(p_d3)
 
-ggsave(file.path(plot_dir, "qol_sum_score_qq_random_intercepts.png"),
-       p_d3, width = 8, height = 6, units = "in", dpi = 300)
-ggsave(file.path(plot_dir, "qol_sum_score_qq_random_intercepts.pdf"),
-       p_d3, width = 8, height = 6, units = "in")
+# ggsave(file.path(plot_dir, "qol_sum_score_qq_random_intercepts.png"),
+#        p_d3, width = 8, height = 6, units = "in", dpi = 300)
+# ggsave(file.path(plot_dir, "qol_sum_score_qq_random_intercepts.pdf"),
+#        p_d3, width = 8, height = 6, units = "in")
 
 # ── 12. Reproducibility record ───────────────────────────────────────────────
 

@@ -119,12 +119,12 @@ symptom_summary    <- compute_mean_se(df, symptom_vars,    "Symptom")
 functional_summary <- compute_mean_se(df, functional_vars, "Functional")
 
 # Save the descriptive summary tables used to create the plots.
-write.csv(symptom_summary,
-          file.path(table_dir, "qol_symptom_descriptive_summary.csv"),
-          row.names = FALSE)
-write.csv(functional_summary,
-          file.path(table_dir, "qol_functional_descriptive_summary.csv"),
-          row.names = FALSE)
+# write.csv(symptom_summary,
+#           file.path(table_dir, "qol_symptom_descriptive_summary.csv"),
+#           row.names = FALSE)
+# write.csv(functional_summary,
+#           file.path(table_dir, "qol_functional_descriptive_summary.csv"),
+#           row.names = FALSE)
 
 # ── 5. Plot helpers ──────────────────────────────────────────────────────────
 
@@ -190,7 +190,7 @@ p_ctrl_sym <- plot_single_arm(
   "Mean symptom score"
 )
 print(p_ctrl_sym)
-save_plot_png_pdf(p_ctrl_sym, "control_symptom_trajectories")
+# save_plot_png_pdf(p_ctrl_sym, "control_symptom_trajectories")
 
 # 6b. Control — Functional
 p_ctrl_fun <- plot_single_arm(
@@ -200,7 +200,7 @@ p_ctrl_fun <- plot_single_arm(
   "Mean functional score"
 )
 print(p_ctrl_fun)
-save_plot_png_pdf(p_ctrl_fun, "control_functional_trajectories")
+# save_plot_png_pdf(p_ctrl_fun, "control_functional_trajectories")
 
 # 6c. Fiber — Symptoms
 p_fib_sym <- plot_single_arm(
@@ -210,7 +210,7 @@ p_fib_sym <- plot_single_arm(
   "Mean symptom score"
 )
 print(p_fib_sym)
-save_plot_png_pdf(p_fib_sym, "fiber_symptom_trajectories")
+#save_plot_png_pdf(p_fib_sym, "fiber_symptom_trajectories")
 
 # 6d. Fiber — Functional
 p_fib_fun <- plot_single_arm(
@@ -220,7 +220,7 @@ p_fib_fun <- plot_single_arm(
   "Mean functional score"
 )
 print(p_fib_fun)
-save_plot_png_pdf(p_fib_fun, "fiber_functional_trajectories")
+#save_plot_png_pdf(p_fib_fun, "fiber_functional_trajectories")
 
 # 6e. Combined — Symptoms
 p_comb_sym <- plot_combined(
@@ -230,7 +230,7 @@ p_comb_sym <- plot_combined(
   "Mean symptom score"
 )
 print(p_comb_sym)
-save_plot_png_pdf(p_comb_sym, "combined_symptom_trajectories")
+#save_plot_png_pdf(p_comb_sym, "combined_symptom_trajectories")
 
 # 6f. Combined — Functional
 p_comb_fun <- plot_combined(
@@ -240,7 +240,7 @@ p_comb_fun <- plot_combined(
   "Mean functional score"
 )
 print(p_comb_fun)
-save_plot_png_pdf(p_comb_fun, "combined_functional_trajectories")
+#save_plot_png_pdf(p_comb_fun, "combined_functional_trajectories")
 
 # ── 7. Descriptive QOL summary-score plot ────────────────────────────────────
 #
@@ -273,9 +273,9 @@ df_mean <- df_plot %>%
     .groups = "drop"
   )
 
-write.csv(df_mean,
-          file.path(table_dir, "qol_summary_score_descriptive_summary.csv"),
-          row.names = FALSE)
+# write.csv(df_mean,
+#           file.path(table_dir, "qol_summary_score_descriptive_summary.csv"),
+#           row.names = FALSE)
 
 p_sum_score <- ggplot(df_mean, aes(x = week_number, y = mean,
                                    colour = Diet, fill = Diet)) +
@@ -292,13 +292,13 @@ p_sum_score <- ggplot(df_mean, aes(x = week_number, y = mean,
   theme_bw()
 
 print(p_sum_score)
-save_plot_png_pdf(p_sum_score, "qol_summary_score_mean_se", width = 8, height = 6)
+# save_plot_png_pdf(p_sum_score, "qol_summary_score_mean_se", width = 8, height = 6)
 
 # ── 8. Reproducibility record ────────────────────────────────────────────────
 
-sink(file.path(out_root, "sessionInfo.txt"))
-print(sessionInfo())
-sink()
+# sink(file.path(out_root, "sessionInfo.txt"))
+# print(sessionInfo())
+# sink()
 
 cat("\nDone.\n")
 cat("Plots saved to: ", plot_dir, "\n")

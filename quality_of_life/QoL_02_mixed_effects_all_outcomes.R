@@ -280,21 +280,21 @@ run_qol_lmm <- function(data, response_var, custom_colors, wk_all, plot_dir) {
     theme_bw()
 
   # ── 5h. Save plots ─────────────────────────────────────────────────────────
-  base <- safe_name(response_var)
-
-  ggsave(file.path(plot_dir, paste0(base, "_traj.png")), p_main,
-         width = 10, height = 7, units = "in", dpi = 300)
-  ggsave(file.path(plot_dir, paste0(base, "_resid_fitted.png")), p_resid,
-         width = 8, height = 6, units = "in", dpi = 300)
-  ggsave(file.path(plot_dir, paste0(base, "_qq.png")), p_qq,
-         width = 8, height = 6, units = "in", dpi = 300)
-
-  ggsave(file.path(plot_dir, paste0(base, "_traj.pdf")), p_main,
-         width = 10, height = 7, units = "in")
-  ggsave(file.path(plot_dir, paste0(base, "_resid_fitted.pdf")), p_resid,
-         width = 8, height = 6, units = "in")
-  ggsave(file.path(plot_dir, paste0(base, "_qq.pdf")), p_qq,
-         width = 8, height = 6, units = "in")
+  # base <- safe_name(response_var)
+  # 
+  # ggsave(file.path(plot_dir, paste0(base, "_traj.png")), p_main,
+  #        width = 10, height = 7, units = "in", dpi = 300)
+  # ggsave(file.path(plot_dir, paste0(base, "_resid_fitted.png")), p_resid,
+  #        width = 8, height = 6, units = "in", dpi = 300)
+  # ggsave(file.path(plot_dir, paste0(base, "_qq.png")), p_qq,
+  #        width = 8, height = 6, units = "in", dpi = 300)
+  # 
+  # ggsave(file.path(plot_dir, paste0(base, "_traj.pdf")), p_main,
+  #        width = 10, height = 7, units = "in")
+  # ggsave(file.path(plot_dir, paste0(base, "_resid_fitted.pdf")), p_resid,
+  #        width = 8, height = 6, units = "in")
+  # ggsave(file.path(plot_dir, paste0(base, "_qq.pdf")), p_qq,
+  #        width = 8, height = 6, units = "in")
 
   print(p_main)
   print(p_resid)
@@ -407,9 +407,9 @@ openxlsx::write.xlsx(
 
 # ── 9. Reproducibility record ────────────────────────────────────────────────
 
-sink(file.path(out_root, "sessionInfo.txt"))
-print(sessionInfo())
-sink()
+# sink(file.path(out_root, "sessionInfo.txt"))
+# print(sessionInfo())
+# sink()
 
 cat("\nDone.\n")
 cat("Plots saved to: ", plot_dir, "\n")
