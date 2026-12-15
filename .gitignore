@@ -7,3 +7,6 @@
 
 # CAZyme analysis (kept locally only)
 *cazy*
+quality_of_life/QoL_0[1-3]_*.R
+quality_of_life/qol_descriptive_trajectory_output/
+quality_of_life/qol_mixed_models_output/
