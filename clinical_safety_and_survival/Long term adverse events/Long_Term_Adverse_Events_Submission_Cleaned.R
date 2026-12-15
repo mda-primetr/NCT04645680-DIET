@@ -61,7 +61,7 @@ library(stringr)
 
 input_file <- "Clinical_MetaData_revisedforNMsumission_submitted.xlsx"
 
-output_dir <- "/output"
+output_dir <- "output"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Required current column names.
@@ -441,14 +441,14 @@ within_arm_file <- file.path(output_dir, "long_term_adverse_events_within_arm_pa
 # already been extracted.
 data_summary_export <- data_summary_boot %>%
   select(-CI)
-
-write.csv(data_summary_export, summary_file, row.names = FALSE)
-write.csv(between_arm_tests, between_arm_file, row.names = FALSE)
-write.csv(within_arm_tests, within_arm_file, row.names = FALSE)
-
-cat("Saved summary table to:\n", summary_file, "\n")
-cat("Saved between-arm Fisher tests to:\n", between_arm_file, "\n")
-cat("Saved within-arm paired tests to:\n", within_arm_file, "\n\n")
+# 
+# write.csv(data_summary_export, summary_file, row.names = FALSE)
+# write.csv(between_arm_tests, between_arm_file, row.names = FALSE)
+# write.csv(within_arm_tests, within_arm_file, row.names = FALSE)
+# 
+# cat("Saved summary table to:\n", summary_file, "\n")
+# cat("Saved between-arm Fisher tests to:\n", between_arm_file, "\n")
+# cat("Saved within-arm paired tests to:\n", within_arm_file, "\n\n")
 
 
 ################################################################################
