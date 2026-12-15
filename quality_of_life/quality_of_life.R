@@ -6,8 +6,7 @@
 # p-value from a discrete-time linear mixed model.
 #
 # Input:  diet2_qol_satabdi.xlsx (one row per patient and week_number)
-# Output: qol_descriptive_trajectory_output/plots/
-#           qol_summary_score_mean_se.png and .pdf
+# Output: output/qol_summary_score_mean_se.png and .pdf, output/sessionInfo.txt
 #
 # week_number coding:
 #   0 = screening (SC), 1 = equilibration (RI),
@@ -36,10 +35,12 @@ suppressPackageStartupMessages({
 # ── 2. Configuration ─────────────────────────────────────────────────────────
 
 input_file <- "diet2_qol_satabdi.xlsx"
-plot_dir   <- file.path("qol_descriptive_trajectory_output", "plots")
-dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
+output_dir <- "output"
+dir.create(output_dir, showWarnings = FALSE)
 
-custom_colors <- c("Fiber" = "darkgreen", "Control" = "lightgreen")
+
+
+custom_colors <- c("Fiber" = "#2c5e2e", "Control" = "#a3c14a")
 
 # ── 3. Read and prepare data ─────────────────────────────────────────────────
 
@@ -101,18 +102,14 @@ p_sum_score <- ggplot(df_mean, aes(x = week_number, y = mean,
 
 print(p_sum_score)
 
-# ── 6. Save ──────────────────────────────────────────────────────────────────
+# # ── 6. Save ──────────────────────────────────────────────────────────────────
 
-# ggsave(file.path(plot_dir, "qol_summary_score_mean_se.png"),
-#        p_sum_score, width = 8, height = 6, units = "in", dpi = 300)
-# ggsave(file.path(plot_dir, "qol_summary_score_mean_se.pdf"),
+# ggsave(file.path(output_dir, "qol_summary_score_mean_se.pdf"),
 #        p_sum_score, width = 8, height = 6, units = "in")
-
-
 
 # ── 7. Session info ──────────────────────────────────────────────────────────
 
 # Records R and package versions used to produce the figure.
-sink(file.path("qol_descriptive_trajectory_output", "sessionInfo.txt"))
+sink(file.path(output_dir, "sessionInfo.txt"))
 print(sessionInfo())
 sink()
