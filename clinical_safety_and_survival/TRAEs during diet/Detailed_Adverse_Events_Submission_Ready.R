@@ -82,34 +82,31 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 include_var <- "AE_available_1"
 arm_var <- "Arm"
 
+
 ae_vars <- c(
-  "PPDIOAnygrade",
-  "PPDIOG34",
-  "AnyGradeIRAE_LTFU",
-  "Gr34IRAE_LTFU",
-  "AnyGrSkin_TRAE",
-  "Gr34Skin_TRAE",
-  "AnyGrMSK_TRAE",
-  "Gr34MSK_TRAE",
-  "AnyGrEndo_TRAE",
-  "Gr34Endo_TRAE"
+  "PPDIOAnygrade", "PPDIOG34",
+  "AnyGrGIHep_TRAE", "Gr34GIHep_TRAE",
+  "AnyGrSkin_TRAE", "Gr34Skin_TRAE",
+  "AnyGrMSK_TRAE", "Gr34MSK_TRAE",
+  "AnyGrEndo_TRAE", "Gr34Endo_TRAE"
 )
 
 # Plot labels for the AE endpoints.
 # The ordering here matches ae_vars.
-ae_labels <- c(
-  "PPDIOAnygrade"       = "Any Grade\nOverall",
-  "PPDIOG34"            = "Grade 3-4\nOverall",
-  "AnyGradeIRAE_LTFU"   = "Any Grade\nGI/Hepato",
-  "Gr34IRAE_LTFU"       = "Grade 3-4\nGI/Hepato",
-  "AnyGrSkin_TRAE"      = "Any Grade\nDermatology",
-  "Gr34Skin_TRAE"       = "Grade 3-4\nDermatology",
-  "AnyGrMSK_TRAE"       = "Any Grade\nMusculoskeletal",
-  "Gr34MSK_TRAE"        = "Grade 3-4\nMusculoskeletal",
-  "AnyGrEndo_TRAE"      = "Any Grade\nEndocrinology",
-  "Gr34Endo_TRAE"       = "Grade 3-4\nEndocrinology"
-)
 
+
+ae_labels <- c(
+  "PPDIOAnygrade"   = "Any Grade\nOverall",
+  "PPDIOG34"        = "Grade 3-4\nOverall",
+  "AnyGrGIHep_TRAE" = "Any Grade\nGI/Hepato",
+  "Gr34GIHep_TRAE"  = "Grade 3-4\nGI/Hepato",
+  "AnyGrSkin_TRAE"  = "Any Grade\nDermatology",
+  "Gr34Skin_TRAE"   = "Grade 3-4\nDermatology",
+  "AnyGrMSK_TRAE"   = "Any Grade\nMusculoskeletal",
+  "Gr34MSK_TRAE"    = "Grade 3-4\nMusculoskeletal",
+  "AnyGrEndo_TRAE"  = "Any Grade\nEndocrinology",
+  "Gr34Endo_TRAE"   = "Grade 3-4\nEndocrinology"
+)
 # Expected arm counts after AE_available_1 == 1 filtering.
 # These are used as a safety check only.
 expected_counts <- c("Control" = 13L, "Fiber" = 27L)
@@ -274,6 +271,7 @@ cat("\n")
 ################################################################################
 # 5. Prepare detailed AE analysis dataset
 ################################################################################
+
 
 data <- data_raw %>%
   transmute(
