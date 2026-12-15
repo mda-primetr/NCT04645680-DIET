@@ -5,14 +5,14 @@ clin <- read_excel("Clinical_MetaData_revisedforNMsumission_submitted.xlsx",
                    sheet = "Full Clinical Data")
 
 df <- clin %>%
-  filter(Cohort != "Adjuvant") %>%
+  filter(Cohort != "Adjuvant",
+         `EndOf InterventionRECISTResponse` != "NE") %>%
   mutate(
     Arm    = factor(Arm, levels = c("F", "C"), labels = c("High fiber", "Control")),
     Cohort = factor(Cohort),
     CR     = factor(ifelse(`EndOf InterventionRECISTResponse` == "CR", "CR", "Non-CR"),
                     levels = c("CR", "Non-CR"))
   )
-
 # Arm vs CR, all non-adjuvant patients pooled ----
 tab_all <- table(df$Arm, df$CR)
 tab_all
@@ -56,3 +56,17 @@ results <- bind_rows(
 
 print(results, row.names = FALSE)
 # 
+
+# Patient-level summary (non-adjuvant) ----
+patient_tab <- df %>%
+  select(On_Study_ID,
+         Cohort,
+         Arm,
+         Response = `EndOf InterventionRECISTResponse`,
+         CR) %>%
+  arrange(Cohort, Arm, CR, Response)
+
+print(patient_tab, n = Inf)
+
+# Optional: save
+# write.csv(patient_tab, "patient_CR_summary.csv", row.names = FALSE)
