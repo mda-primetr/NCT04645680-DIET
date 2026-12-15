@@ -256,8 +256,6 @@ print(p_all)
 
 # ggsave(file.path(output_dir, "GSRS_all_timepoints_with_interaction_p.pdf"),
 #        p_all, width = 7, height = 5)
-# ggsave(file.path(output_dir, "GSRS_all_timepoints_with_interaction_p.png"),
-#        p_all, width = 7, height = 5, dpi = 400)
 
 # -----------------------------------------------------------------------------
 # Reproducibility
