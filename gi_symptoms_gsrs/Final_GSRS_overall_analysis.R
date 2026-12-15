@@ -104,10 +104,18 @@ as_numeric_clean <- function(x) {
 
 # Symptom scores are summed with na.rm = TRUE. Therefore, if all symptom items are missing for a participant
 # at a timepoint, the resulting sum is 0, as in sum(x, na.rm = TRUE).
-sum_original_style <- function(x) {
-  sum(as_numeric_clean(x), na.rm = TRUE)
-}
 
+
+# sum_original_style <- function(x) {
+#   sum(as_numeric_clean(x), na.rm = TRUE)
+# }
+
+
+sum_original_style <- function(x) {
+  x <- as_numeric_clean(x)
+  if (all(is.na(x))) return(NA_real_)   # no visit recorded: keep as missing, not 0
+  sum(x, na.rm = TRUE)
+}
 mean_original_style <- function(x) {
   mean(as_numeric_clean(x), na.rm = TRUE)
 }
@@ -358,44 +366,85 @@ ggsave(
 # Mixed-effects models
 # -----------------------------------------------------------------------------
 
+# dat <- combined_summary_long %>%
+#   mutate(
+#     Time = factor(Time, levels = levels_time),
+#     Group = factor(Group, levels = c("Control", "Fiber")),
+#     Time_num = as.integer(Time) - 1L
+#   )
+# 
+# # Continuous time index: Baseline = 0, EQU = 1, ..., EOI = 11.
+# lmm_all <- lmer(sum ~ Time_num * Group + (1 | Onstudy.ID), data = dat)
+# save_model_summary(lmm_all, file.path(output_dir, "GSRS_mixed_model_all_timepoints.txt"))
+# 
+# # Drop Baseline, keep EOI: EQU = 0, Week1 = 1, ..., EOI = 10.
+# dat_no_base <- dat %>%
+#   dplyr::filter(Time != "Baseline") %>%
+#   droplevels() %>%
+#   dplyr::mutate(
+#     Time = factor(Time, levels = c(
+#       "EQU", "Week1", "Week2", "Week3", "Week4",
+#       "Week5", "Week6", "Week7", "Week8", "Week9", "EOI"
+#     )),
+#     Time_num = as.integer(Time) - 1L
+#   )
+# 
+# lmm_no_base <- lmer(sum ~ Time_num * Group + (1 | Onstudy.ID), data = dat_no_base)
+# save_model_summary(lmm_no_base, file.path(output_dir, "GSRS_mixed_model_no_baseline.txt"))
+# 
+# # Ramp-up only model, matching the second plot: no Baseline and no EOI.
+# dat_rampup <- dat %>%
+#   dplyr::filter(Time %in% levels_no_base_no_eoi) %>%
+#   droplevels() %>%
+#   dplyr::mutate(
+#     Time = factor(Time, levels = levels_no_base_no_eoi),
+#     Time_num = as.integer(Time) - 1L
+#   )
+# 
+# lmm_rampup <- lmer(sum ~ Time_num * Group + (1 | Onstudy.ID), data = dat_rampup)
+# save_model_summary(lmm_rampup, file.path(output_dir, "GSRS_mixed_model_rampup_only_no_baseline_no_EOI.txt"))
+
+
+# Time as a discrete (factor) variable
 dat <- combined_summary_long %>%
   mutate(
-    Time = factor(Time, levels = levels_time),
-    Group = factor(Group, levels = c("Control", "Fiber")),
-    Time_num = as.integer(Time) - 1L
+    Time  = factor(Time, levels = levels_time),
+    Group = factor(Group, levels = c("Control", "Fiber"))
   )
 
-# Continuous time index: Baseline = 0, EQU = 1, ..., EOI = 11.
-lmm_all <- lmer(sum ~ Time_num * Group + (1 | Onstudy.ID), data = dat)
+# All timepoints: Baseline, EQU, Week1-Week9, EOI
+lmm_all <- lmer(sum ~ Time * Group + (1 | Onstudy.ID), data = dat)
 save_model_summary(lmm_all, file.path(output_dir, "GSRS_mixed_model_all_timepoints.txt"))
 
-# Drop Baseline, keep EOI: EQU = 0, Week1 = 1, ..., EOI = 10.
-dat_no_base <- dat %>%
-  dplyr::filter(Time != "Baseline") %>%
-  droplevels() %>%
-  dplyr::mutate(
-    Time = factor(Time, levels = c(
-      "EQU", "Week1", "Week2", "Week3", "Week4",
-      "Week5", "Week6", "Week7", "Week8", "Week9", "EOI"
-    )),
-    Time_num = as.integer(Time) - 1L
-  )
-
-lmm_no_base <- lmer(sum ~ Time_num * Group + (1 | Onstudy.ID), data = dat_no_base)
+# No Baseline
+dat_no_base <- dat %>% filter(Time != "Baseline") %>% droplevels()
+lmm_no_base <- lmer(sum ~ Time * Group + (1 | Onstudy.ID), data = dat_no_base)
 save_model_summary(lmm_no_base, file.path(output_dir, "GSRS_mixed_model_no_baseline.txt"))
 
-# Ramp-up only model, matching the second plot: no Baseline and no EOI.
-dat_rampup <- dat %>%
-  dplyr::filter(Time %in% levels_no_base_no_eoi) %>%
-  droplevels() %>%
-  dplyr::mutate(
-    Time = factor(Time, levels = levels_no_base_no_eoi),
-    Time_num = as.integer(Time) - 1L
-  )
+# Ramp-up only: EQU through Week9
+dat_rampup <- dat %>% filter(Time %in% levels_no_base_no_eoi) %>% droplevels()
+lmm_rampup <- lmer(sum ~ Time * Group + (1 | Onstudy.ID), data = dat_rampup)
+#save_model_summary(lmm_rampup, file.path(output_dir, "GSRS_mixed_model_rampup_only_no_baseline_no_EOI.txt"))
 
-lmm_rampup <- lmer(sum ~ Time_num * Group + (1 | Onstudy.ID), data = dat_rampup)
-save_model_summary(lmm_rampup, file.path(output_dir, "GSRS_mixed_model_rampup_only_no_baseline_no_EOI.txt"))
+# -----------------------------------------------------------------------------
+# Annotate all-timepoints plot with the Time x Group interaction p-value
+# -----------------------------------------------------------------------------
 
+a_all <- anova(lmm_all, type = 3, ddf = "Satterthwaite")
+p_int <- a_all["Time:Group", "Pr(>F)"]
+p_label <- ifelse(p_int < 0.001, "p < 0.001", paste0("p = ", sprintf("%.3f", p_int)))
+
+p_all_annot <- p_all +
+  scale_x_discrete(labels = c("SC", "RI", paste0("W", 1:10))) +
+  annotate("text", x = -Inf, y = -Inf, hjust = -0.2, vjust = -1,
+           label = p_label, fontface = "bold", size = 4)
+
+print(p_all_annot)
+
+ggsave(file.path(output_dir, "GSRS_all_timepoints_with_interaction_p.pdf"),
+       p_all_annot, width = 7, height = 5)
+ggsave(file.path(output_dir, "GSRS_all_timepoints_with_interaction_p.png"),
+       p_all_annot, width = 7, height = 5, dpi = 400)
 # -----------------------------------------------------------------------------
 # Reproducibility
 # -----------------------------------------------------------------------------
