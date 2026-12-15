@@ -9,7 +9,7 @@ This repository contains scripts, input data and result tables. Figures and plot
 ```
 .
 ├── baseline_and_dietary_intake/     Dietary intake, menus table (R and SAS)
-├── clinical_safety_and_survival/    Survival and response
+├── clinical_safety_and_survival/    Adverse events, survival and response
 ├── fmt/                             FMT experiment analyses
 ├── gi_symptoms_gsrs/                GI symptom rating scale (GSRS)
 ├── metabolomics/                    Serum and stool metabolomics
@@ -30,6 +30,7 @@ Each analysis folder is self-contained. Open the `.Rproj` file in that folder (o
 | EOI | End of intervention |
 | R / NR | Responder / non-responder |
 | LTFU | Long-term follow-up |
+| TRAE / irAE | Treatment-related / immune-related adverse event |
 
 ## Folder contents
 
@@ -43,12 +44,16 @@ Baseline characteristics, dietary intake and the menus sent to participants. Des
 | `R/` | R code for the Extended Data Figure 1A swimmer plot of menus sent to each participant (`menu_sent_to_pts.xlsx`) |
 
 ### `clinical_safety_and_survival/`
-Survival and response analyses from one clinical metadata sheet, `Clinical_MetaData_revisedforNMsumission_submitted.xlsx`. Open `Clinical for Submission.Rproj`.
+Adverse event, survival and response analyses from one clinical metadata sheet, `Clinical_MetaData_revisedforNMsumission_submitted.xlsx`. Open `Clinical for Submission.Rproj`.
 
-| Path | Analysis |
+| Script | Analysis |
 |---|---|
-| `Survival Analysis/` | Event-free survival in the neoadjuvant cohort, Cox models |
+| `LTAE.R` | Long-term irAEs (any grade and grade 3-4) by arm: bootstrap 95% confidence intervals and Fisher exact tests |
+| `LTAE_detailed_LTFU.R` | Detailed adverse events by arm (overall, GI/hepatic, dermatologic and other endpoints, any grade and grade 3-4): bootstrap 95% confidence intervals and Fisher exact tests. Endpoints with no events in either arm are omitted |
+| `survival_analysis.R` | Kaplan-Meier curves, log-rank tests, median follow-up and Firth Cox models by arm: all cohorts combined, event-free survival (neoadjuvant), recurrence-free survival (adjuvant) and progression-free survival (unresectable), plus a 12-month EFS landmark summary |
 | `response_fisher_test.R` | Fisher exact tests of complete response (CR vs non-CR) by arm, pooled across non-adjuvant patients and within each cohort |
+
+`output/` holds the `sessionInfo` file written by each script.
 
 ### `fmt/`
 Analyses of FMT trial data from `FMT_resubmission_for Dr Peterson.xlsx`. `pval_check_Oct2025.R` refits the per-experiment models to check the reported p-values. Open `FMT.Rproj`.
@@ -112,4 +117,4 @@ Analyses were run in R, with SAS for the baseline and dietary intake analyses. R
 | Survival | survival, survminer, coxphf |
 | Data and plotting | tidyverse, ggplot2, ggrepel, ggh4x |
 
-`sessionInfo` files for the microbiome, metabolomics, GSRS and quality of life analyses record the package versions used for those outputs.
+`sessionInfo` files for the microbiome, metabolomics, clinical, GSRS and quality of life analyses record the package versions used for those outputs.
