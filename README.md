@@ -9,7 +9,7 @@ This repository contains scripts, input data and result tables. Figures and plot
 ```
 .
 ├── baseline_and_dietary_intake/     Dietary intake, menus table (R and SAS)
-├── clinical_safety_and_survival/    Adverse events and survival
+├── clinical_safety_and_survival/    Survival and response
 ├── fmt/                             FMT experiment analyses
 ├── gi_symptoms_gsrs/                GI symptom rating scale (GSRS)
 ├── metabolomics/                    Serum and stool metabolomics
@@ -29,7 +29,6 @@ Each analysis folder is self-contained. Open the `.Rproj` file in that folder (o
 | MOI | Mid-intervention |
 | EOI | End of intervention |
 | R / NR | Responder / non-responder |
-| TRAE / irAE | Treatment-related / immune-related adverse event |
 | LTFU | Long-term follow-up |
 
 ## Folder contents
@@ -44,44 +43,50 @@ Baseline characteristics, dietary intake and the menus sent to participants. Des
 | `R/` | R code for the Extended Data Figure 1A swimmer plot of menus sent to each participant (`menu_sent_to_pts.xlsx`) |
 
 ### `clinical_safety_and_survival/`
-Safety and outcome analyses from one clinical metadata sheet, `Clinical_MetaData_revisedforNMsumission_submitted.xlsx`. Open `Clinical for Submission.Rproj`.
+Survival and response analyses from one clinical metadata sheet, `Clinical_MetaData_revisedforNMsumission_submitted.xlsx`. Open `Clinical for Submission.Rproj`.
 
-| Folder | Analysis |
+| Path | Analysis |
 |---|---|
-| `TRAEs during diet/` | Adverse events during the diet intervention by arm. `Detailed_Adverse_Events_Submission_Ready.R` is the final version |
-| `Long term adverse events/` | Long-term irAEs (any grade and grade 3-4) by arm. `Long_Term_Adverse_Events_Submission_Cleaned.R` is the final version |
 | `Survival Analysis/` | Event-free survival in the neoadjuvant cohort, Cox models |
+| `response_fisher_test.R` | Fisher exact tests of complete response (CR vs non-CR) by arm, pooled across non-adjuvant patients and within each cohort |
 
 ### `fmt/`
-Analyses of FMT trial data. Open `FMT.Rproj`.
+Analyses of FMT trial data from `FMT_resubmission_for Dr Peterson.xlsx`. `pval_check_Oct2025.R` refits the per-experiment models to check the reported p-values. Open `FMT.Rproj`.
 
 ### `gi_symptoms_gsrs/`
-Overall GSRS score analysis: arm by time summaries with bootstrap confidence intervals and mixed models for all timepoints and the ramp-up period (`Final_GSRS_overall_analysis.R`).
+Overall GSRS-IBS score trajectory (`DIET 2.0 GSRS EOI updated to weeks.xlsx`). Open `GSRS.Rproj`.
+
+| Path | Contents |
+|---|---|
+| `Final_GSRS_overall_analysis.R` | Sums the five symptom scores per patient and timepoint (Baseline, EQU, Week 1-9, EOI). Visits with no recorded scores are kept as missing, not scored as 0. Reports arm by timepoint means with bootstrap 95% confidence intervals and fits a mixed model with discrete time (`sum ~ Time * Group + (1 | patient)`, Type III tests with Satterthwaite degrees of freedom). The plot is annotated with the Time x Group interaction p-value |
+| `GSRS_outputs/` | `GSRS_sessionInfo.txt` |
+
+The script takes the input file and output folder as optional command-line arguments, or uses the defaults at the top of the script.
 
 ### `metabolomics/`
-Serum and stool metabolomics, analyzed separately for each matrix.
+Serum and stool metabolomics, analyzed separately for each matrix. See `metabolomics/README.md` for details.
 
 | Path | Contents |
 |---|---|
 | `data/serum_metabolomics_data.xlsx`, `data/stool_metabolomics_data.xlsx` | One sheet per panel: `global` (untargeted), `ba` (bile acids), `scfa` (short-chain fatty acids). Sample metadata columns: `sample_id`, `patient`, `arm`, `response`, `timepoint`, `week`, `timepoint_sub` |
-| `scripts/differential_metabolite_analysis.R` | limma differential analysis: arm at each timepoint and paired timepoint comparisons within each arm. Writes `output/tables/metabolomics/global/` |
-| `scripts/serum_bile_acid_ratio.R` | DCA/CA ratio, DCA and CA in serum: Gamma mixed models (arm x timepoint), emmeans and contrasts. Writes `output/tables/metabolomics/ratios/serum/` |
+| `scripts/differential_metabolite_analysis.R` | limma differential analysis: arm at each timepoint and paired timepoint comparisons within each arm. Writes `output/tables/global/` |
+| `scripts/serum_bile_acid_ratio.R` | DCA/CA ratio, DCA and CA in serum: Gamma mixed models (arm x timepoint), emmeans and contrasts. Writes `output/tables/ratios/serum/` |
 | `scripts/serum_metabolomics_pcoa.R`, `scripts/stool_metabolomics_pcoa.R` | PCoA trajectories and PERMANOVA (within-patient and whole-patient permutations) |
 | `output/tables/` | Result tables from the scripts above |
+| `output/session_info/` | `sessionInfo()` for each script |
 
 ### `quality_of_life/`
-Quality of life functional and symptom scales (`diet2_qol_satabdi.xlsx`). Open `Quality of life.Rproj`.
+Quality of life summary score trajectory (`diet2_qol_satabdi.xlsx`). Open `Quality of life.Rproj`.
 
-| Script | Analysis |
+| Path | Contents |
 |---|---|
-| `QoL_01_descriptive_trajectory_plots.R` | Descriptive trajectories by arm and weekly summaries |
-| `QoL_02_mixed_effects_all_outcomes.R` | Linear mixed models for each scale, weekly diet contrasts and model diagnostics |
-| `QoL_03_sum_score_LMM_reference_only.R` | Summary-score mixed model (reference analysis) |
+| `quality_of_life.R` | Mean and standard error of the QoL summary score by arm from screening to week 10, annotated with the Diet x week interaction p-value from a discrete-time mixed model (`qol_sum_score ~ Diet * week_f + (1 | patient)`, REML, Type III tests with Satterthwaite degrees of freedom). Week 12 (end of study) and visits without a summary score are excluded |
+| `output/` | `sessionInfo.txt` |
 
-Output tables are in `qol_descriptive_trajectory_output/tables/` and `qol_mixed_models_output/tables/`.
+The exploratory scripts for the individual functional and symptom scales (`QoL_01` to `QoL_03`) and their output tables are not included in this repository.
 
 ### `wgs_microbiome/`
-Metagenomic WGS microbiome analyses (MetaPhlAn profiles). Scripts are in `scripts/`, inputs in `data/` and results in `output/`.
+Metagenomic WGS microbiome analyses (MetaPhlAn profiles). Scripts are in `scripts/`, inputs in `data/` and results in `output/` (`maaslin/`, `ancombc2/`, `session_info/`). See `wgs_microbiome/README.md` for details.
 
 Run `create_phyloseq.R` first to build the phyloseq objects. The processed objects are already in `data/`, so this step can be skipped.
 
@@ -91,11 +96,9 @@ Run `create_phyloseq.R` first to build the phyloseq objects. The processed objec
 | `alpha_diversity.R` | Inverse Simpson index: mixed model (arm x timepoint) |
 | `beta_diversity.R` | Bray-Curtis PCoA trajectories, PERMANOVA, distance from screening (Figure 2c) and PCoA at screening |
 | `top_taxa_composition.R` | Top species and immunotherapy-associated taxa composition |
-| `taxa_guilds_composition.R` | Composition of functional guilds (`taxa_guilds.csv`) |
+| `taxa_guilds_composition.R` | Composition of functional guilds (`taxa_guilds_revised.csv`) |
 | `toposcore.R` | Toposcore signature classification (`Toposcore_species.xlsx`) |
 | `differetial_abundance.R` | ANCOM-BC2 (arm at EOI) and MaAsLin2 (SCRN vs EOI within each arm) |
-
-
 
 ## Software
 
@@ -109,4 +112,4 @@ Analyses were run in R, with SAS for the baseline and dietary intake analyses. R
 | Survival | survival, survminer, coxphf |
 | Data and plotting | tidyverse, ggplot2, ggrepel, ggh4x |
 
-`sessionInfo.txt` files for the microbiome, metabolomics, and quality of life analyses record package versions used for those outputs.
+`sessionInfo` files for the microbiome, metabolomics, GSRS and quality of life analyses record the package versions used for those outputs.
