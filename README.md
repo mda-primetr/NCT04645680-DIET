@@ -14,6 +14,7 @@ This repository contains scripts, input data and result tables. Figures and plot
 ├── gi_symptoms_gsrs/                GI symptom rating scale (GSRS)
 ├── metabolomics/                    Serum and stool metabolomics
 ├── quality_of_life/                 Quality of life trajectories and mixed models
+├── spatial_transcriptomics          Human and mouse spatial transcriptomics analyses
 └── wgs_microbiome/                  Metagenomic (WGS) microbiome analyses
 ```
 
@@ -90,6 +91,17 @@ Quality of life summary score trajectory (`diet2_qol_satabdi.xlsx`). Open `Quali
 
 The exploratory scripts for the individual functional and symptom scales (`QoL_01` to `QoL_03`) and their output tables are not included in this repository.
 
+### `spatial_transcriptomics/`
+
+Human and mouse spatial transcriptomics analyses (GeoMx Digital Spatial Profiling). See `spatial_transcriptomics/README.md` for setup and instructions.
+
+| Path | Contents |
+|------|----------|
+| `Human/` | Spatial transcriptomics analyses by study arm and timepoint, and serum and stool metabolomics heatmaps generated from results in `metabolomics/` |
+| `Mouse/` | Spatial transcriptomics analyses comparing standard chow and low fiber diets |
+
+Each project uses `renv` to reproduce the R package environment.
+
 ### `wgs_microbiome/`
 Metagenomic WGS microbiome analyses (MetaPhlAn profiles). Scripts are in `scripts/`, inputs in `data/` and results in `output/` (`maaslin/`, `ancombc2/`, `session_info/`). See `wgs_microbiome/README.md` for details.
 
@@ -116,5 +128,7 @@ Analyses were run in R, with SAS for the baseline and dietary intake analyses. R
 | Microbiome | phyloseq, microViz, microbiome, ape, vegan, Maaslin2, ANCOMBC |
 | Survival | survival, survminer, coxphf |
 | Data and plotting | tidyverse, ggplot2, ggrepel, ggh4x |
+| Spatial transcriptomics | GeomxTools, NanoStringNCTools, GeoMxWorkflows, fgsea, MCPcounter, mMCPcounter |
 
 `sessionInfo` files for the microbiome, metabolomics, clinical, GSRS and quality of life analyses record the package versions used for those outputs.
+ Separate `renv.lock` files are provided for the human and mouse spatial transcriptomics analyses.
